@@ -26,9 +26,10 @@
  * @param ship3 
  * @param ship4 
  * @param ship5 
+ * @param length length of the ship
  * @return the ship type to main.
  */
-char shipType(char &ship1,char &ship2,char &ship3,char &ship4,char &ship5)
+char shipType(char &ship1,char &ship2,char &ship3,char &ship4,char &ship5,int &length)
 {
     char shipChoice=' ';
     do
@@ -57,19 +58,24 @@ char shipType(char &ship1,char &ship2,char &ship3,char &ship4,char &ship5)
     }while('B'!=toupper(shipChoice)&&'C'!=toupper(shipChoice)&&'D'!=toupper(shipChoice)&&'R'!=toupper(shipChoice)&&'S'!=toupper(shipChoice));   
     if ('B'==toupper(shipChoice)){
         ship1=toupper(shipChoice);
+        length = 4;
     }else if('C'==toupper(shipChoice)){
         ship2=toupper(shipChoice);
+        length = 5;
     }else if('D'==toupper(shipChoice)){
         ship3=toupper(shipChoice);
+        length = 2;
     }else if('R'==toupper(shipChoice)){
         ship4=toupper(shipChoice);
+        length = 3;
     }else if('S'==toupper(shipChoice)){
         ship5=toupper(shipChoice);
+        length = 3;
     }       
     return shipChoice;
 }
 
-void shipPlacement(char ship)
+void shipPlacement(char ship,int shipLength)
 {
     
 }

@@ -20,7 +20,7 @@ using namespace std;
 
 
 
-char shipType(char &ship1,char &ship2,char &ship3,char &ship4,char &ship5);
-void shipPlacement(char ship);
+char shipType(char &ship1,char &ship2,char &ship3,char &ship4,char &ship5,int &length);
+void shipPlacement(char ship,int shipLength);
 
 #endif
