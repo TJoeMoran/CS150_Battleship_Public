@@ -13,6 +13,14 @@
  * at the bottom of my file, I have another notes section. This is personal notes, so please don't change them,
  * you are welcome to look at them, just don't change them please.
  *
+ * We had talked a little bit about making different levels of difficulty for the game, if we wanted to make it more difficult, 
+ * one option could be that we limit the amount of shots the player has(maybe indicated by a box that sits next to game board holding shots left)
+ * easy = no limit, med = 20 misses, doesn't count hits, hard = 15 misses, doesn't count hits.
+ * 
+ * We could also increase the difficulty of the computer fighting the player, in easy mode the computer shoots normally, in medium the computer
+ * could every seventh shot if the last shot was a miss, it could pull the information from the player inputting their ship, and shoot that spot, 
+ * continuing randomly after that, and hard mode where the computer pulls input like in medium but after a few shots (like 3) 
+ * 
  */
 #include "thadsFile.h"
 
@@ -52,34 +60,120 @@ char shipType(char &ship1,char &ship2,char &ship3,char &ship4,char &ship5,int &l
         }
         cout<<"";
         cin>>shipChoice;
-        if ('B'!=toupper(shipChoice)&&'C'!=toupper(shipChoice)&&'D'!=toupper(shipChoice)&&'R'!=toupper(shipChoice)&&'S'!=toupper(shipChoice)){
+        shipChoice=toupper(shipChoice);
+        if ('B'!=shipChoice&&'C'!=shipChoice&&'D'!=shipChoice&&'R'!=shipChoice&&'S'!=shipChoice){
             cout<<"Invalid choice, Try again.\n";    
         }
-    }while('B'!=toupper(shipChoice)&&'C'!=toupper(shipChoice)&&'D'!=toupper(shipChoice)&&'R'!=toupper(shipChoice)&&'S'!=toupper(shipChoice));   
-    if ('B'==toupper(shipChoice)){
-        ship1=toupper(shipChoice);
+    }while('B'!=shipChoice&&'C'!=shipChoice&&'D'!=shipChoice&&'R'!=shipChoice&&'S'!=shipChoice);   
+    if ('B'==shipChoice){
+        ship1=shipChoice;
         length = 4;
-    }else if('C'==toupper(shipChoice)){
-        ship2=toupper(shipChoice);
+    }else if('C'==shipChoice){
+        ship2=shipChoice;
         length = 5;
-    }else if('D'==toupper(shipChoice)){
-        ship3=toupper(shipChoice);
+    }else if('D'==shipChoice){
+        ship3=shipChoice;
         length = 2;
-    }else if('R'==toupper(shipChoice)){
-        ship4=toupper(shipChoice);
+    }else if('R'==shipChoice){
+        ship4=shipChoice;
         length = 3;
-    }else if('S'==toupper(shipChoice)){
-        ship5=toupper(shipChoice);
+    }else if('S'==shipChoice){
+        ship5=shipChoice;
         length = 3;
     }       
     return shipChoice;
 }
 
-void shipPlacement(char ship,int shipLength)
+
+void shipPlacement(char ship,int shipLength) //need to add the game board array, and maybe its size (10*10) but could modulate
 {
-    
+    int row,arrayLength=10; char col, directionChoice; string shipName; //could remove arrayLength and replace with the actual array and size of column/row
+    char up=' ',down=' ',right=' ',left=' ';bool choice=false;
+    if ('B'==ship){
+        shipName = "Battleship";
+    }else if ('C'==ship){
+        shipName = "Carrier";
+    }else if ('D'==ship){
+        shipName = "Destroyer";
+    }else if ('R'==ship){
+        shipName = "Cruiser";
+    }else if ('S'==ship){
+        shipName = "Submarine";
+    }
+    cout<<"Where would you like to start your "<<shipName<<"? (Enter the row number, and then the column letter i.e.(3 j) )\n";
+    cin>>row>>col; // if making the game more difficult, can send the row and column back to main as ship 1, ship 2 etc. that way the computer can target them knowingly
+    col=toupper(col);
+
+    //access the array to put starting position
+    do 
+    {
+        cout<<"Choose a direction :\n";
+        if (arrayLength-(row-1)>=shipLength){
+            cout<<"D) down\n";
+            down='D';
+        }
+        if (row>=shipLength){
+            cout<<"U) up\n";
+            up='U';
+        }
+        if (arrayLength-(col-'A')>=shipLength){
+            cout<<"R) right\n";
+            right ='R';
+        }
+        if ((col-'@')>=shipLength){
+            cout<<"L) left\n";
+            left='L';
+        }
+        cin>>directionChoice;
+        directionChoice=toupper(directionChoice);
+        for (int i=0; i<5;i++){   
+            if ((directionChoice==down||directionChoice==up||directionChoice==left||directionChoice==right)&&directionChoice!=' '){
+                choice = true;
+                break;
+            }
+        }
+        if (!choice){
+            cout<<"Error, enter a valid direction."<<endl;
+        }
+    }while (!choice);
+
+    cout<<endl;
+    if (directionChoice==up){
+        /** for (int i=0;i<shipLength;i++){         // this should be able to save the ships letter to the game board in a specific orientation.
+                array[i][col-'A'] = ship;
+        }
+        */
+    }else if (directionChoice==down){
+        
+    }else if (directionChoice==right){
+        
+    }else if (directionChoice==left){
+        
+    }
+
+
 }
 
+void superSimpleGameBoard(char board[NUM_COLUMNS][NUM_ROWS])
+{
+        for (int i=0;i<NUM_COLUMNS;i++){
+        for (int j=0;j<NUM_ROWS;j++){
+            board[i][j]='*';
+        }
+    }
+        cout<<"    A B C D E F G H I J\n";
+    for (int i=0;i<NUM_COLUMNS;i++)
+    {
+        cout<<left<<setw(2)<<i+1<<"| ";
+        for (int j=0;j<NUM_ROWS;j++)
+        {
+            cout<<board[i][j]<<' ';
+        }
+        cout <<'|'<<endl;
+    }    
+    cout<<endl;
+    // cout<<"  -----------------------\n";
+}
 
 
 

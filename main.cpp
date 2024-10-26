@@ -14,12 +14,13 @@
 
 using namespace std;
 
+
 int main()
 {
-    char shipChoice, ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';int startShipCount=0,length=0;
+    char shipChoice, ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';int startShipCount=0,length=0;char board[NUM_COLUMNS][NUM_ROWS];
+    superSimpleGameBoard(board);
     while (startShipCount<5){
         shipChoice =shipType(ship1,ship2, ship3, ship4,ship5,length);
-        cout<<shipChoice<<endl; //checking if function works well and double checking
         shipPlacement(shipChoice,length);
         startShipCount++;
     }
