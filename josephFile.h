@@ -10,4 +10,8 @@
 #include <iostream>
 using namespace std;
 
+bool checkShotIsAvailable(char array[], int arraySize, int row, int col);
+void updateBoard(char array[], int arraySize, int row, int col);
+bool updateShipSize(int array[], int arraySize, char shipSymbol);
+
 #endif
