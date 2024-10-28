@@ -33,7 +33,34 @@ int main()
         }        
     }//                                                                                  &&&&&&&&&&&&&&&&&&&&&&&&&&&
 
+    //start of main game loop
+    //Anything beyond the initial setup and display can go in this loop.
+    while(true)
+    {
+        int rowNum, colNum;
+        cout << "Player " <<currentPlayer<< "'s turn\n";
+        if(currentPlayer == 1)
+        {
+            //get shot from player
+            cout << "Enter your shot (row number and column number separated by a space): ";
+            cin >> rowNum >> colNum;
 
+            //validate that shot is on the board and is available
+            bool availableShot = checkShotIsAvailable(board, rowNum, colNum);
+            if(availableShot == false)
+            {
+                cout << "Invalid shot - please try again.\n";
+                cout << "Enter your shot (row number and column number separated by a space): ";
+                cin >> rowNum >> colNum;
+                availableShot = checkShotIsAvailable(board, rowNum, colNum);
+            }
+        }
+        else
+        {
+            //Player 2 (computer) generates a random shot by calling function
+            //need to write function to generate random shot
+        }
+    }
 
 
 

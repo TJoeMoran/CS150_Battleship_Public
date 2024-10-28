@@ -10,8 +10,12 @@
 #include <iostream>
 using namespace std;
 
-bool checkShotIsAvailable(char array[], int arraySize, int row, int col);
-void updateBoard(char array[], int arraySize, int row, int col);
-bool updateShipSize(int array[], int arraySize, char shipSymbol);
+//global constants
+const int NUM_COLUMNS=10;
+const int NUM_ROWS=10;
+
+bool checkShotIsAvailable(char board[][NUM_COLUMNS], int row, int col);
+void updateBoard(char array[][NUM_COLUMNS], int row, int col);
+bool updateShipSize(int array[][NUM_COLUMNS], char shipSymbol);
 
 #endif
