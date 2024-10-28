@@ -1,16 +1,14 @@
 /**
  * @file main.cpp
- * @authors: Thad Selby, Luke ..., Joseph ..., Kaelin ...
+ * @authors: Thad Selby, Luke Kellner, Joseph Moran, Kaelin Haler
  * @brief  BATTLESHIP!!!
  * @version 0.1
  * @date 2024-10-25
- * 
- * @copyright Copyright (c) 2024
- * 
  */
 
 #include <iostream>
 #include "thadsFile.h"
+#include "josephFile.h"
 
 using namespace std;
 
