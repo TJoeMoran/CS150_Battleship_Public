@@ -7,8 +7,7 @@
  */
 
 #include <iostream>
-#include "thadsFile.h"
-#include "josephFile.h"
+#include "battleship.h"
 
 using namespace std;
 
@@ -59,6 +58,16 @@ int main()
         {
             //Player 2 (computer) generates a random shot by calling function
             //need to write function to generate random shot
+        }
+
+        int shipNum = updateBoard(board, rowNum, colNum);
+        if(shipNum == -1)
+        {
+            cout << "You missed\n";
+        }
+        else if(shipNum == 4)
+        {
+            cout << "You hit the destroyer!\n";
         }
     }
 

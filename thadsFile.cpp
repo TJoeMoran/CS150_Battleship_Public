@@ -22,7 +22,7 @@
  * continuing computerN after that, and hard mode where the computer pulls input like in medium but after a few shots (like 3) 
  * 
  */
-#include "thadsFile.h"
+#include "battleship.h"
 
 
 
