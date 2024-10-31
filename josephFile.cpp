@@ -17,7 +17,7 @@
  */
 bool checkShotIsAvailable(char board[][NUM_COLUMNS], char row, int col)
 {
-    int rowIndex = row - 'A';
+    int rowIndex = row - 'a';
     //check that row and column are in proper range
     if(rowIndex >= 0 && rowIndex <= 9 && col >= 1 && col <= 10)
     {
@@ -30,23 +30,37 @@ bool checkShotIsAvailable(char board[][NUM_COLUMNS], char row, int col)
     return false;
 }
 
-int updateBoard(char array[][NUM_COLUMNS], char row, int col)
+int updateBoard(char boardArray[][NUM_COLUMNS], char symbolArray[], char row, int col)
 {
-    for(int i = 0; i < NUM_ROWS; i++)
+    int rowIndex = row - 'a';
+    if(boardArray[rowIndex][col-1] == '*')
     {
-        for(int j = 0; j < NUM_COLUMNS; j++)
-        {
-            if(array[i][j] == '*')
-            {
-                array[i][j] == 'M';
-                return -1;
-            }
-            else if(array[i][j] == 'D')
-            {
-                array[i][j] == 'X';
-                return 4;
-            }
-        }
+        boardArray[rowIndex][col-1] == 'M';
+        return -1;
     }
-    return -1;
+    else if(boardArray[rowIndex][col-1] == 'C')
+    {
+        boardArray[rowIndex][col-1] == 'X';
+        return 0;
+    }
+    else if(boardArray[rowIndex][col-1] == 'B')
+    {
+        boardArray[rowIndex][col-1] == 'X';
+        return 1;
+    }
+    else if(boardArray[rowIndex][col-1] == 'R')
+    {
+        boardArray[rowIndex][col-1] == 'X';
+        return 2;
+    }
+    else if(boardArray[rowIndex][col-1] == 'S')
+    {
+        boardArray[rowIndex][col-1] == 'X';
+        return 3;
+    }
+    else
+    {
+        boardArray[rowIndex][col-1] == 'X';
+        return 4;
+    }
 }
