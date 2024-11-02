@@ -8,13 +8,33 @@
 
 #include <iostream>
 #include "battleship.h"
+#include "luke.h"
+#include "kaelinFile.h"
 
 using namespace std;
 
 
 int main()
 {
+    //Luke stuff so far
+    char enter='e';
+    char board[NUM_COLS][NUM_ROWS];
+    welcomeScreen();
+    while (enter !='\n')
+    {
+    cin.get(enter);
+    }
+    initializeBoard(board);
+    displayBoard(board);
     // Thads stuff, not fully working, so if you want to, you can comment this section out &&&&&&&&&&&&&&&&&&&&&&&&&&
+
+    char shipChoice, ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';
+    int startShipCount=0,length=0,startPlayer,currentPlayer;
+    char board[NUM_COLUMNS][NUM_ROWS]; 
+    srand(time(NULL)); startPlayer = 1+rand()%2; currentPlayer=startPlayer;    
+    superSimpleGameBoard(board);
+    for (int i=0;i<3;i++){ // start up, allows players to place all ships
+    }
     //variables and arrays for main
     // char shipChoice,
     //      ship1=' ',
