@@ -9,6 +9,7 @@
 #include <iostream>
 #include "battleship.h"
 #include "luke.h"
+#include "kaelinFile.h"
 
 using namespace std;
 
