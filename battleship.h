@@ -37,5 +37,8 @@ void updateGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
 bool checkShotIsAvailable(char board[][NUM_COLUMNS], char row, int col);
 int updateBoard(char array[][NUM_COLUMNS], char row, int col);
 bool updateShipSize(int array[][NUM_COLUMNS], char shipSymbol);
+void placeShips(char boardArray[NUM_ROWS][NUM_COLUMNS]);
+void initializeBoard(char boardArray[NUM_ROWS][NUM_COLUMNS]);
+void displayBoard1(char boardArray[NUM_ROWS][NUM_COLUMNS]);
 
 #endif
