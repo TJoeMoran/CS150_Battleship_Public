@@ -9,22 +9,33 @@
  * 
  */
 
-#ifndef THADSFILE_H
-#define THADSFILE_H
+#ifndef BATTLESHIP_H
+#define BATTLESHIP_H
 
 #include <iostream>
 #include <cstdlib>
 #include <iomanip>
-
-
 using namespace std;
+
+//global constants
 const int NUM_COLUMNS=10;
 const int NUM_ROWS=10;
+const int NUM_SHIPS = 5;
 
+//ships' information in 3 parallel arrays
+const string SHIP_NAMES[] = {"carrier", "battleship", "cruiser", "submarine", "destroyer"};
+const char SHIP_SYMBOLS[] = {'c', 'b', 'r', 's', 'd'};
+const int SHIP_SIZES[] = {5, 4, 3, 3, 2};
 
+//Thad's functions
 char shipType(char &ship1,char &ship2,char &ship3,char &ship4,char &ship5,int &length,int player);
 void shipPlacement(char ship,int shipLength,int player,char board[NUM_COLUMNS][NUM_ROWS]);
 void superSimpleGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
 void updateGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
+
+//Joseph's functions
+bool checkShotIsAvailable(char board[][NUM_COLUMNS], char row, int col);
+int updateBoard(char array[][NUM_COLUMNS], char row, int col);
+bool updateShipSize(int array[][NUM_COLUMNS], char shipSymbol);
 
 #endif

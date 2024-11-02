@@ -14,8 +14,8 @@ using namespace std;
 const int NUM_COLUMNS=10;
 const int NUM_ROWS=10;
 
-bool checkShotIsAvailable(char board[][NUM_COLUMNS], int row, int col);
-void updateBoard(char array[][NUM_COLUMNS], int row, int col);
+bool checkShotIsAvailable(char board[][NUM_COLUMNS], char row, int col);
+int updateBoard(char array[][NUM_COLUMNS], char row, int col);
 bool updateShipSize(int array[][NUM_COLUMNS], char shipSymbol);
 
 #endif
