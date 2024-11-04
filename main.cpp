@@ -97,8 +97,8 @@ int main()
     currentPlayer = 1;
 
     //superSimpleGameBoard(board); //display starting board
-    initializeBoard(board);
-    displayBoard1(board);
+    // initializeBoard(board);
+    // displayBoard1(board);
 
     for (int i = 0; i < 2; i++) //start up, allows players to place all ships
     {
@@ -108,7 +108,7 @@ int main()
         //     shipChoice = shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
         //     shipPlacement(shipChoice, length, currentPlayer, board);
         // }
-        placeShips(board);
+        // placeShips(board);
         updateGameBoard(board);
         if(currentPlayer==1)     //will alternate the players
         {
@@ -148,36 +148,41 @@ int main()
             cout << "Computer takes random shot\n";
         }
 
-    //     int shipNum = updateBoard(board, rowChar, colNum);
-    //     if(shipNum == -1)
-    //     {
-    //         cout << "You missed\n";
-    //     }
-    //     else if(shipNum == 0)
-    //     {
-    //         cout << "You hit the destroyer!\n";
-    //     }
-    //     else if(shipNum == 1)
-    //     {
-    //         cout << "You hit the destroyer!\n";
-    //     }
-    //     else if(shipNum == 2)
-    //     {
-    //         cout << "You hit the destroyer!\n";
-    //     }
-    //     else if(shipNum == 3)
-    //     {
-    //         cout << "You hit the destroyer!\n";
-    //     }
-    //     else
-    //     {
-    //         cout << "You hit the destroyer!\n";
-    //     }
+        //update game board
+        int shipHit = updateBoard(board, rowChar, colNum);
+
+        //report result of shot
+        if(shipHit == -1)
+        {
+            cout << "You missed.\n";
+        }
+        else
+        {
+            cout << "You hit the " <<SHIP_NAMES[shipHit]<<"!\n";
+        }
+
+        int shipStatus[] = {};
+        for(int i = 0; i < NUM_SHIPS; i++)
+        {
+            shipStatus[i] = SHIP_SIZES[i];
+        }
+
+        //update ship size if ship was hit
+        bool shipSunk;
+        if(shipHit == -1)
+        {
+            break;
+        }
+        else
+        {
+            shipSunk = updateShipSize(shipStatus, shipHit);
+        }
+
+        //check if ship was sunk
+        if(shipSunk == true)
+        {
+            cout << "You sunk the " <<SHIP_NAMES[shipHit]<< "!\n";
+        }
     }
-
-
-
-
-
     return 0;
 }
