@@ -24,8 +24,6 @@
  */
 #include "battleship.h"
 
-
-
 /**
  * @brief Asks the user for a ship choice and then checks if the choice is valid
  * 
