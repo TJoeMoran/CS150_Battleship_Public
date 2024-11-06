@@ -31,8 +31,9 @@ int main()
     char shipChoice, ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';
     int startShipCount=0,length=0,startPlayer,currentPlayer;
     char board[NUM_COLUMNS][NUM_ROWS]; 
-    srand(time(NULL)); startPlayer = 1+rand()%2; currentPlayer=startPlayer;    
-    superSimpleGameBoard(board);
+    srand(time(NULL)); startPlayer = 1+rand()%2; currentPlayer=startPlayer; \
+
+    //superSimpleGameBoard(board); //luke now has a functioning board
     for (int i=0;i<3;i++){ // start up, allows players to place all ships
     }
 

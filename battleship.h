@@ -15,6 +15,9 @@
 #include <iostream>
 #include <cstdlib>
 #include <iomanip>
+// the two below are to help slow down terminal output, trying to see something - Thad
+#include <thread>
+#include <chrono>
 using namespace std;
 
 //global constants
@@ -28,10 +31,12 @@ const char SHIP_SYMBOLS[] = {'c', 'b', 'r', 's', 'd'};
 const int SHIP_SIZES[] = {5, 4, 3, 3, 2};
 
 //Thad's functions
+void shipChoice();
 char shipType(char &ship1,char &ship2,char &ship3,char &ship4,char &ship5,int &length,int player);
-void shipPlacement(char ship,int shipLength,int player,char board[NUM_COLUMNS][NUM_ROWS]);
+void shipPlacement(char ship,int shipLength,int player,char board[NUM_COLUMNS][NUM_ROWS],char &ship1,char &ship2,char &ship3,char &ship4,char &ship5);
 void superSimpleGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
 void updateGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
+void slow(int speed);
 
 //Joseph's functions
 bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col);
