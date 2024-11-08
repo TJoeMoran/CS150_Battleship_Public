@@ -145,6 +145,9 @@ int main()
         {
             //Player 2 (computer) generates a random shot by calling function
             //need to write function to generate random shot
+            colNum = 1+rand()%10;
+            rowChar = rand()%10 + 'A';
+            cout << "Computer's shot: " <<rowChar<< " " <<colNum<<endl;
             cout << "Computer takes random shot\n";
         }
 

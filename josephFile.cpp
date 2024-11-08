@@ -18,6 +18,7 @@
 bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col)
 {
     int rowIndex = row - 'a';
+cout << "Row Index = " <<rowIndex<<endl;
     //check that row and column are in proper range
     if(rowIndex >= 0 && rowIndex <= 9 && col >= 1 && col <= 10)
     {
