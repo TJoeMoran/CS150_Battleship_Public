@@ -9,7 +9,6 @@
  * 
  */
 #include "battleship.h"
-#include "luke.h"
 /**
  * @brief Prints rules of the game and message that tells players
  *  to press enter to continue - Luke
@@ -30,11 +29,11 @@ void welcomeScreen()
  * @brief Initializes the game board to all -
  * 
  */
-void initializeBoard(char board[][NUM_COLS])
+void initializeBoard(char board[][NUM_COLUMNS])
 {
     for (int i = 0; i<NUM_ROWS; i++)
     {
-        for (int j = 0; j<NUM_COLS; j++)
+        for (int j = 0; j<NUM_COLUMNS; j++)
         {
             board[i][j]='-';
         }
@@ -45,13 +44,13 @@ void initializeBoard(char board[][NUM_COLS])
  * 
  * @param board 
  */
-void displayBoard(const char board[][NUM_COLS])
+void displayBoard(const char board[][NUM_COLUMNS])
 {
     cout<<"  0 1 2 3 4 5 6 7 8 9"<<endl;
     for (int i = 0; i<NUM_ROWS; i++)
     {
         cout<<i<<" ";
-        for (int j = 0; j<NUM_COLS; j++)
+        for (int j = 0; j<NUM_COLUMNS; j++)
         {
             cout<<board[i][j]<<" ";
         }
@@ -60,7 +59,7 @@ void displayBoard(const char board[][NUM_COLS])
 }
 //What goes in main to work this
 // char enter='e';
-//     char board[NUM_COLS][NUM_ROWS];
+//     char board[NUM_COLUMNS][NUM_ROWS];
 //     welcomeScreen();
 //     while (enter !='\n')
 //     {

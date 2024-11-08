@@ -8,7 +8,6 @@
 
 #include <iostream>
 #include "battleship.h"
-#include "luke.h"
 #include "kaelinFile.h"
 
 using namespace std;
@@ -22,7 +21,7 @@ int main()
     welcomeScreen();
     while (enter !='\n')
     {
-    cin.get(enter);
+        cin.get(enter);
     }
     initializeBoard(board);
     displayBoard(board);
@@ -30,31 +29,31 @@ int main()
 
     char shipChoice, ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';
     int startShipCount=0,length=0,startPlayer,currentPlayer;
-    char board[NUM_COLUMNS][NUM_ROWS]; 
+    // char board[NUM_COLUMNS][NUM_ROWS]; 
     srand(time(NULL)); startPlayer = 1+rand()%2; currentPlayer=startPlayer; \
 
     //superSimpleGameBoard(board); //luke now has a functioning board
     for (int i=0;i<3;i++){ // start up, allows players to place all ships
     }
 
-    // for (int i=0;i<3;i++) //start up, allows players to place all ships
-    // {
-    //     cout<<"Player #"<<currentPlayer<<endl;
-    //     for (int j=0; startShipCount<5;j++)
-    //     {
-    //         shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
-    //         shipPlacement(shipChoice, length, currentPlayer, board);
-    //     }
-    //     updateGameBoard(board);
-    //     if(currentPlayer==1)     //will alternate the players
-    //     {
-    //         currentPlayer=2;
-    //     }
-    //     else if(currentPlayer==2)
-    //     {
-    //         currentPlayer=1;
-    //     }        
-    // }//                                                                                  &&&&&&&&&&&&&&&&&&&&&&&&&&&
+    for (int i=0;i<3;i++) //start up, allows players to place all ships
+    {
+        cout<<"Player #"<<currentPlayer<<endl;
+        for (int j=0; startShipCount<5;j++)
+        {
+            shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
+            shipPlacement(shipChoice, length, currentPlayer, board);
+        }
+        updateGameBoard(board);
+        if(currentPlayer==1)     //will alternate the players
+        {
+            currentPlayer=2;
+        }
+        else if(currentPlayer==2)
+        {
+            currentPlayer=1;
+        }        
+    }//                                                                                  &&&&&&&&&&&&&&&&&&&&&&&&&&&
 
 
 
@@ -62,17 +61,17 @@ int main()
     //start of main game loop
     //Anything beyond the initial setup and display can go in this loop.
     //Comment out any of this code if you need to - some of it doesn't work
-    char shipChoice,
-         ship1=' ',
-         ship2=' ', 
-         ship3=' ', 
-         ship4=' ',
-         ship5=' ';
-    int startShipCount = 0,
-        length = 0,
-        startPlayer,
-        currentPlayer;
-    char board[NUM_COLUMNS][NUM_ROWS]; 
+    // char shipChoice,
+    //      ship1=' ',
+    //      ship2=' ', 
+    //      ship3=' ', 
+    //      ship4=' ',
+    //      ship5=' ';
+    // int startShipCount = 0,
+    //     length = 0,
+    //     startPlayer,
+    //     currentPlayer;
+    // char board[NUM_COLUMNS][NUM_ROWS]; 
 
     // srand(time(NULL)); //choose randomly who starts first
     // startPlayer = 1+rand()%2; 
@@ -108,31 +107,30 @@ int main()
         char rowChar;
         int colNum;
         cout << "Player " <<currentPlayer<< "'s turn\n";
-        if(currentPlayer == 1)
-        {
-            //get shot from player
-            cout << "Enter your shot (row number and column number separated by a space): ";
-            cin >> rowChar >> colNum;
+        // if(currentPlayer == 1)
+        // {
+        //     //get shot from player
+        //     cout << "Enter your shot (row number and column number separated by a space): ";
+        //     cin >> rowChar >> colNum;
 
-            //validate that shot is on the board and is available
-            bool availableShot = checkShotIsAvailable(board, rowChar, colNum);
-            if(availableShot == false)
-            {
-                cout << "Invalid shot - please try again.\n";
-                cout << "Enter your shot (row number and column number separated by a space): ";
-                cin >> rowChar >> colNum;
-                availableShot = checkShotIsAvailable(board, rowChar, colNum);
-            }
-        }
-        else
-        {
-            //Player 2 (computer) generates a random shot by calling function
-            //need to write function to generate random shot
-            colNum = 1+rand()%10;
-            rowChar = rand()%10 + 'A';
-            cout << "Computer's shot: " <<rowChar<< " " <<colNum<<endl;
-            cout << "Computer takes random shot\n";
-        }
+        //     //validate that shot is on the board and is available
+        //     bool availableShot = checkShotIsAvailable(board, rowChar, colNum);
+        //     if(availableShot == false)
+        //     {
+        //         cout << "Invalid shot - please try again.\n";
+        //         cout << "Enter your shot (row number and column number separated by a space): ";
+        //         cin >> rowChar >> colNum;
+        //         availableShot = checkShotIsAvailable(board, rowChar, colNum);
+        //     }
+        // }
+        // else
+        // {
+        //     //Player 2 (computer) generates a random shot by calling function
+        //     //need to write function to generate random shot
+        //     colNum = 1+rand()%10;
+        //     rowChar = rand()%10 + 'A';
+        //     cout << "Computer takes random shot\n";
+        // }
 
         //update game board
         int shipHit = updateBoard(board, rowChar, colNum);
