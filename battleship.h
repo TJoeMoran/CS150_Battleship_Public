@@ -51,4 +51,10 @@ void welcomeScreen();
 void initializeBoard(char board[][NUM_COLUMNS]);
 void displayBoard(const char board[][NUM_COLUMNS]);
 
+//Kaelin's functions
+bool isWinner(char board[NUM_COLUMNS][NUM_ROWS]);
+void outputCurrentMove();
+void outputStats();
+bool destroyedShip(int remainingShipLength);
+
 #endif

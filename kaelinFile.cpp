@@ -1,11 +1,11 @@
-#include "kaelinFile.h"
+#include "battleship.h"
 
 
-bool isWinner(char board[NUM_COLS][NUM_ROWS])
+bool isWinner(char board[NUM_COLUMNS][NUM_ROWS])
 {
 //checks for an active ship space
 
-    for (int i = 0; i<NUM_COLS; i++)
+    for (int i = 0; i<NUM_COLUMNS; i++)
     {  
         for (int j=0; j<NUM_ROWS; j++)
         {
