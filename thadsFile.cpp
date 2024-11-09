@@ -25,32 +25,32 @@
 #include "battleship.h"
 
 
-int main(){
-    char placeType=' ';
-    int startPlayer=-1,currentPlayer=-1;
-    char board[NUM_COLUMNS][NUM_ROWS];  
-    superSimpleGameBoard(board);
-    srand(time(NULL)); 
-    startPlayer = 1;     //1+rand()%2; 
-    currentPlayer=startPlayer; 
+// int main(){
+//     char placeType=' ';
+//     int startPlayer=-1,currentPlayer=-1;
+//     char board[NUM_COLUMNS][NUM_ROWS];  
+//     superSimpleGameBoard(board);
+//     srand(time(NULL)); 
+//     startPlayer = 1;     //1+rand()%2; 
+//     currentPlayer=startPlayer; 
 
-    cout<<"Player #"<<currentPlayer<<endl;
-    slow(50);
-    //ship placement m/r 
-    cout<< "Would you like to place manually or randomly? (M/R)\n";
-    cin>>placeType;
-    placeType=toupper(placeType);
-    for (int j=0; j<5;j++)
-    {
-        shipPlacement(currentPlayer,board,placeType);
-        //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
-    }
-    if(currentPlayer==1){     //will alternate the players
-        currentPlayer=2;
-    }else if(currentPlayer==2){
-        currentPlayer=1;
-    }          
-}
+//     cout<<"Player #"<<currentPlayer<<endl;
+//     slow(50);
+//     //ship placement m/r 
+//     cout<< "Would you like to place manually or randomly? (M/R)\n";
+//     cin>>placeType;
+//     placeType=toupper(placeType);
+//     for (int j=0; j<5;j++)
+//     {
+//         shipPlacement(currentPlayer,board,placeType);
+//         //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
+//     }
+//     if(currentPlayer==1){     //will alternate the players
+//         currentPlayer=2;
+//     }else if(currentPlayer==2){
+//         currentPlayer=1;
+//     }          
+// }
 
 void shipPlacement(int player,char board[NUM_COLUMNS][NUM_ROWS],char placeType) //need to add the game board array, and maybe its size (10*10) but could modulate
 {

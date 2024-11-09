@@ -27,11 +27,11 @@ int main()
     displayBoard(board);
     // Thads stuff, not fully working, so if you want to, you can comment this section out &&&&&&&&&&&&&&&&&&&&&&&&&&
 
-    char shipChoice, ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';
-    int startShipCount=0,length=0,startPlayer,currentPlayer;
+    int startPlayer,currentPlayer;
     char placeType=' ';
     int playersPlace=0; 
-    srand(time(NULL)); startPlayer = 1+rand()%2; currentPlayer=startPlayer; 
+    srand(time(NULL)); startPlayer = 1+rand()%2; 
+    currentPlayer=startPlayer; 
 
     while (playersPlace<2){
         cout<<"Player #"<<currentPlayer<<endl;
