@@ -8,8 +8,22 @@
  * @copyright Copyright (c) 2024
  * 
  */
+#include <unistd.h>
+#include <iostream>
 #include "battleship.h"
-#include "luke.h"
+void SetCursor(int x, int y);
+void clear(){cout<<"\033[2J";}
+// int main()
+// {
+//     char board[NUM_COLUMNS][NUM_ROWS];
+//     welcomeScreen();
+//     cin.get();
+//     initializeBoard(board);
+//     displayBoard(board);
+
+    
+//     return 0;
+//}
 /**
  * @brief Prints rules of the game and message that tells players
  *  to press enter to continue - Luke
@@ -17,7 +31,35 @@
  */
 void welcomeScreen()
 {
-    cout<<"----- Welcome to Battleship! -----"<<endl<<endl;
+    system("clear");
+    cout<<"\033[?"<<25<<"l";
+    for (int i=1; i<54; i++)
+    {
+        clear();
+        cout<<"\033["<<0<<"m";
+        SetCursor(i, 8);
+        cout<<"          ==|            "<<endl;
+        SetCursor(i, 9);
+        cout<<"           _|_            "<<endl;
+        SetCursor(i, 10);
+        cout<<"          |___|_          "<<endl;
+        SetCursor(i, 11);
+        cout<<"-\\_______//__ooo\\_________"<<endl;
+        SetCursor(i, 12);
+        cout<<" [|                      /"<<endl;
+        SetCursor(1, 13);
+        cout<<"\033[38;5;"<<21<<"m";
+        cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
+
+
+        usleep(250000);
+    }
+    
+    cout<<endl<<endl;
+    cout<<"\033[38;5;"<<196<<"m";
+    SetCursor(44, 17);
+    cout<<"---------- Welcome to Battleship! ----------"<<endl<<endl;
+    cout<<"\033[38;5;"<<215<<"m";
     cout<<"Rules: "<<endl<<"1. This is a two player game, you are Player1 "
     <<endl<<"2. When the game starts, you will either manually or randomly place your ships."
     <<endl<<"3. When it is your turn, put in coordinates you would wish to attack, first row, then column."
@@ -25,16 +67,18 @@ void welcomeScreen()
     <<endl<<"5. If you miss, the next player gets to guess."
     <<endl<<"6. First player to sink all of the others ships wins."
     <<endl<<endl<<"Press enter to start the game."<<endl<<endl;
+    cout<<"\033["<<0<<"m";
+    cout<<"\033[?"<<25<<"h";
 }
 /**
  * @brief Initializes the game board to all -
  * 
  */
-void initializeBoard(char board[][NUM_COLS])
+void initializeBoard(char board[][NUM_COLUMNS])
 {
     for (int i = 0; i<NUM_ROWS; i++)
     {
-        for (int j = 0; j<NUM_COLS; j++)
+        for (int j = 0; j<NUM_COLUMNS; j++)
         {
             board[i][j]='-';
         }
@@ -45,22 +89,26 @@ void initializeBoard(char board[][NUM_COLS])
  * 
  * @param board 
  */
-void displayBoard(const char board[][NUM_COLS])
+void displayBoard(const char board[][NUM_COLUMNS])
 {
     cout<<"  0 1 2 3 4 5 6 7 8 9"<<endl;
     for (int i = 0; i<NUM_ROWS; i++)
     {
         cout<<i<<" ";
-        for (int j = 0; j<NUM_COLS; j++)
+        for (int j = 0; j<NUM_COLUMNS; j++)
         {
             cout<<board[i][j]<<" ";
         }
         cout<<endl;
     }
 }
+void SetCursor(int x, int y)
+{
+    cout<< "\033["<<y<<";"<<x<<"H";
+}
 //What goes in main to work this
 // char enter='e';
-//     char board[NUM_COLS][NUM_ROWS];
+//     char board[NUM_COLUMNS][NUM_ROWS];
 //     welcomeScreen();
 //     while (enter !='\n')
 //     {

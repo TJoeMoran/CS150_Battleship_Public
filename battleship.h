@@ -46,4 +46,15 @@ bool updateShipSize(int shipSizeArray[], int num);
 // void initializeBoard(char boardArray[NUM_ROWS][NUM_COLUMNS]);
 // void displayBoard1(char boardArray[NUM_ROWS][NUM_COLUMNS]);
 
+//Luke's functions
+void welcomeScreen();
+void initializeBoard(char board[][NUM_COLUMNS]);
+void displayBoard(const char board[][NUM_COLUMNS]);
+
+//Kaelin's functions
+bool isWinner(char board[NUM_COLUMNS][NUM_ROWS]);
+void outputCurrentMove();
+void outputStats();
+bool destroyedShip(int remainingShipLength);
+
 #endif
