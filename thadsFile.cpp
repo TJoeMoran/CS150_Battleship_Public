@@ -26,207 +26,46 @@
 
 
 int main(){
-    char shipChoice=' ';
-    char ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';
-    int startShipCount=0,length=0,startPlayer=-1,currentPlayer=-1;
+    char placeType=' ';
+    int startPlayer=-1,currentPlayer=-1;
     char board[NUM_COLUMNS][NUM_ROWS];  
     superSimpleGameBoard(board);
     srand(time(NULL)); 
     startPlayer = 1;     //1+rand()%2; 
     currentPlayer=startPlayer; 
-        for (int i=0;i<3;i++){ // start up, allows players to place all ships
-    }
 
-    for (int i=0;i<3;i++) //start up, allows players to place all ships
+    cout<<"Player #"<<currentPlayer<<endl;
+    slow(50);
+    //ship placement m/r 
+    cout<< "Would you like to place manually or randomly? (M/R)\n";
+    cin>>placeType;
+    placeType=toupper(placeType);
+    for (int j=0; j<5;j++)
     {
-        cout<<"Player #"<<currentPlayer<<endl;
-        slow(50);
-        //ship placement m/r
-        for (int j=0; startShipCount<5;j++)
-        {
-            shipPlacement(shipChoice, length, currentPlayer, board, ship1,ship2,ship3,ship4,ship5);
-            //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
-
-        }
-        updateGameBoard(board);
-        if(currentPlayer==1)     //will alternate the players
-        {
-            currentPlayer=2;
-        }
-        else if(currentPlayer==2)
-        {
-            currentPlayer=1;
-        }        
-    }//   
-}
-/**
- * @brief Asks the user for a ship choice and then checks if the choice is valid
- * 
- * @param ship1 
- * @param ship2 
- * @param ship3 
- * @param ship4 
- * @param ship5 
- * @param length length of the ship
- * @return the ship type to main.
- */
-char shipType(char &ship1,char &ship2,char &ship3,char &ship4,char &ship5,int &length,int player)
-{
-    char shipChoice=' ';
-    if (player==1){
-        do
-        {
-            cout<<"Choose a ship, choices are: \n";
-            if (ship1!='B'){
-                cout<<"B) Battleship - length 4\n";
-            }
-            if (ship2!='C'){
-                cout<<"C) Carrier - length 5\n";
-            }
-            if (ship3!='D'){
-                cout<<"D) Destroyer - length 2\n";
-            }
-            if (ship4!='R'){
-                cout<<"R) Cruiser - length 3\n";
-            }
-            if (ship5!='S'){
-                cout<<"S) Submarine - length 3\n";
-            }
-            cout<<"";
-            cin>>shipChoice;
-            shipChoice=toupper(shipChoice);
-            if ('B'!=shipChoice&&'C'!=shipChoice&&'D'!=shipChoice&&'R'!=shipChoice&&'S'!=shipChoice){
-                cout<<"Invalid choice, Try again.\n";    
-            }
-        }while('B'!=shipChoice&&'C'!=shipChoice&&'D'!=shipChoice&&'R'!=shipChoice&&'S'!=shipChoice);   
-    }else{
-        static int computerNum = 1;
-        if (computerNum==1){
-            shipChoice='B';
-        }else if(computerNum==2){
-            shipChoice='C';
-        }else if(computerNum==2){
-            shipChoice='C';
-        }else if(computerNum==2){
-            shipChoice='C';
-        }else if(computerNum==2){
-            shipChoice='C';
-        }computerNum++;
+        shipPlacement(currentPlayer,board,placeType);
+        //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
     }
-
-    if ('B'==shipChoice){
-        ship1=shipChoice;
-        length = 4;
-    }else if('C'==shipChoice){
-        ship2=shipChoice;
-        length = 5;
-    }else if('D'==shipChoice){
-        ship3=shipChoice;
-        length = 2;
-    }else if('R'==shipChoice){
-        ship4=shipChoice;
-        length = 3;
-    }else if('S'==shipChoice){
-        ship5=shipChoice;
-        length = 3;
-    }       
-    return shipChoice;
+    if(currentPlayer==1){     //will alternate the players
+        currentPlayer=2;
+    }else if(currentPlayer==2){
+        currentPlayer=1;
+    }          
 }
 
-
-void shipPlacement(char ship,int shipLength,int player,char board[NUM_COLUMNS][NUM_ROWS],char &ship1,char &ship2,char &ship3,char &ship4,char &ship5) //need to add the game board array, and maybe its size (10*10) but could modulate
+void shipPlacement(int player,char board[NUM_COLUMNS][NUM_ROWS],char placeType) //need to add the game board array, and maybe its size (10*10) but could modulate
 {
-    int row,randomDirection=0, column; 
-    char col, directionChoice; char shipChoice=' ';
-    string shipName,garbage1; //could remove NUM_COLUMNS and replace with the actual array and size of column/row
-    char up=' ',down=' ',right=' ',left=' ',placeType;
+    static int manualNum=0; // this can keep track of what ship we are on, allowing to place all of the ships without needing so many parameters and extra lines.
+    int row=0, column=0,shipLength=SHIP_SIZES[manualNum];    
+    char col=' ', directionChoice=' '; // wont need ship choice any more
+    string garbage1=""; //could remove NUM_COLUMNS and replace with the actual array and size of column/row     wont need shipname anymore
+    char up=' ',down=' ',right=' ',left=' ';
     bool choice=false;
+    size_t randomDirection=0;
 
-    do 
-    {
-        cout<< "Would you like to place manually or randomly? (M/R)\n";
-        cin>>placeType;
-        placeType=toupper(placeType); 
-        if (placeType!='M'&&placeType!='R'){
-            cout << "Error, choose M or R.\n";
-            getline(cin,garbage1);
-        }
-    }while(placeType!='M'&&placeType!='R');
-    // place the entire ship type function here, not calling it, empty the function here @@@@@@@@@@@@@
-    if (player==1&&placeType=='M'){
-        do
-        {
-            cout<<"Choose a ship, choices are: \n";
-            slow(80);
-            if (ship1!='B'){
-                cout<<"B) Battleship - length 4\n";
-                slow(80);
-            }
-            if (ship2!='C'){
-                cout<<"C) Carrier - length 5\n";
-                slow(80);
-            }
-            if (ship3!='D'){
-                cout<<"D) Destroyer - length 2\n";
-                slow(80);
-            }
-            if (ship4!='R'){
-                cout<<"R) Cruiser - length 3\n";
-                slow(80);
-            }
-            if (ship5!='S'){
-                cout<<"S) Submarine - length 3\n";
-                slow(80);
-            }
-            cout<<"";
-            cin>>shipChoice;
-            shipChoice = toupper(shipChoice);
-            slow(80);
-            if ('B'!=shipChoice&&'C'!=shipChoice&&'D'!=shipChoice&&'R'!=shipChoice&&'S'!=shipChoice){
-                cout<<"Invalid choice, Try again."<<endl; 
-                getline(cin,garbage1);   
-            }
-        }while('B'!=shipChoice&&'C'!=shipChoice&&'D'!=shipChoice&&'R'!=shipChoice&&'S'!=shipChoice);   
-    }else{
-        static int computerNum = 1;
-        if (computerNum==1){
-            shipChoice='B';
-        }else if(computerNum==2){
-            shipChoice='C';
-        }else if(computerNum==2){
-            shipChoice='C';
-        }else if(computerNum==2){
-            shipChoice='C';
-        }else if(computerNum==2){
-            shipChoice='C';
-        }computerNum++;
-    }
-
-    if ('B'==shipChoice){
-        ship1=shipChoice;
-        shipLength = 4;
-        shipName = "Battleship";
-    }else if('C'==shipChoice){
-        ship2=shipChoice;
-        shipLength = 5;
-        shipName = "Carrier";
-    }else if('D'==shipChoice){
-        ship3=shipChoice;
-        shipLength = 2;
-        shipName = "Destroyer";
-    }else if('R'==shipChoice){
-        ship4=shipChoice;
-        shipLength = 3;
-        shipName = "Cruiser";
-    }else if('S'==shipChoice){
-        ship5=shipChoice;
-        shipLength = 3;
-        shipName = "Submarine";
-    } 
     do 
     {   
         if (placeType=='M'){
-            cout<<"Where would you like to start your "<<shipName<<"? (Enter the row number, and then the column letter i.e.(3 j) )\n";
+            cout<<"Where would you like to start your "<<SHIP_NAMES[manualNum]<<"? (Enter the row number, and then the column letter i.e.(3 j) )\n";
             cin>>row>>col; // if making the game more difficult, can send the row and column back to main as ship 1, ship 2 etc. that way the computer can target them knowingly
             col=toupper(col);
             column = col-'A';
@@ -235,130 +74,152 @@ void shipPlacement(char ship,int shipLength,int player,char board[NUM_COLUMNS][N
                 cout<< "Error, choose a spot on the board.\n";
                 getline(cin,garbage1);
                 continue;
+            }              
+            if (board[row][column]!='*'){
+                    cout<< "Error, a ship is already in this spot."<<endl;
+                    getline(cin,garbage1);
             }
-        }       
-        if (board[row][column]!='*'){
-                cout<< "Error, a ship is already in this spot."<<endl;
-                getline(cin,garbage1);
         }
     }while(board[row][column]!='*');
-    
-    if (player==2||(player==1&&placeType=='R')){
-        row = 1+rand()%10;
-        col = static_cast<char>(65+rand()%10);
-        randomDirection =1+rand()%4;
-    }             
+             
     do  //this loop will display the direction choices and validate the direction chosen by player. directions will be displayed for each valid direction.
     {
         if(player==1&&placeType=='M'){ //could be a better way to implement this code, allowing the choices to be easier
-        
-  
-            bool good_direction= true;
+            //bool good_direction= true;
             cout<<"Choose a direction :\n";
-
-            if (NUM_COLUMNS-(row-1)>=shipLength){
+            int count=0;
+            if (NUM_COLUMNS-row>=shipLength){ //board[i][column] = shipChoice;
                 for (int i=0;i<shipLength;i++){
-                    if (board[row+i][column-1]!='*'){
-                        good_direction=false;
-                        break;
+                    if (board[row+i][column]=='*'){
+                        count++;
                     }
                 }
-                if (good_direction){
-                cout<<"D) down\n";
-                down='D'; 
-                slow(100);   
+                if (count==shipLength){
+                    cout<<"D) down\n";
+                    down='D'; 
+                    slow(100); 
                 }
-            }
+            } 
             if (row>=shipLength){
-                good_direction=true;
-                for (int i=0;i<shipLength;i++){
-                    if (board[row-i][column-1]!='*'){
-                        good_direction=false;
-                        break;
-                    }
+                count=0;
+
+                for (int i=0;i<shipLength;i++){  // by using the same code that allows the ship to be placed, it should improve the validation that the spot is available.
+                    if (board[row-i][column] =='*'){
+                        count++;
+                    }   
                 }
-                if (good_direction){ 
+                if (count==shipLength){ 
                     cout<<"U) up\n";
                     up='U';
                     slow(100);
                 }
             }
-            if (NUM_COLUMNS-(col-'A')>=shipLength){  
-                good_direction=true;
-                for (int i=0;i<shipLength;i++){
-                    if (board[row][column+i-1]!='*'){
-                        good_direction=false;
-                        break;
+            if (NUM_COLUMNS-column>=shipLength){  
+                count=0;
+                for (int i=0;i<shipLength;i++){   
+                    if(board[row][column+i] =='*'){
+                        count++;                     
                     }
                 }
-                if (good_direction){ 
+                if (count==shipLength){ 
                     cout<<"R) right\n";
                     right ='R'; 
                     slow(100);                   
                 }
             }
-            if ((col-'@')>=shipLength){
-                good_direction=true;
-                for (int i=0;i<shipLength;i++){
-                    if (board[row][column-i-1]!='*'){
-                        good_direction=false;
-                        break;
+            if (column>=shipLength){
+                count=0;
+                for (int i=0;i<shipLength;i++){      
+                    if (board[row][column-i] =='*'){
+                        count++;
                     }
                 }
-                if (good_direction){ 
+                if (count==shipLength){ 
                     cout<<"L) left\n";
                     left='L';
                     slow(100);
                 }
-            } 
+            }
+            //if (){ // checks if ship has no directions to go
+            //}
             cin>>directionChoice;
             directionChoice=toupper(directionChoice);
         }else{
-            if (NUM_COLUMNS-(row-1)>=shipLength&&randomDirection==1){
-                down='D';
+            slow(100); 
+            row = 1+rand()%10;
+            column = 1+rand()%10;
+            randomDirection =1+rand()%4;
+
+            cout<<"in the comp stuff\n";//   &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+            cout<< "row is"<<row<<'\n';  //&&&&&&&&&&&&&&&&&
+            cout<<"column is "<<column<<'\n';   //&&&&&&&&&&&&&&&&&&        
+            cout<<"random direction is "<< randomDirection<<'\n';  //&&&&&&&&&&&&&&&&&&&&
+            cout<<"in the comp stuff"<<'\n';//   &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+            
+            slow(100); 
+            vector<char>direction; // vector that can be modified to hold the different directions. seemed like a good way to hold the data.
+            // the four if statements assign directions to variables, and then get added to the direction vector to be chosen from.
+            if (NUM_COLUMNS-row>=shipLength){
+                down = 'D';
+                direction.push_back('D');
             }
-            if (row>=shipLength&&randomDirection==2){
+            if (row>=shipLength){
                 up='U';
+                direction.push_back('U');
             }
-            if (NUM_COLUMNS-(col-'A')>=shipLength&&randomDirection==3){
-                right ='R';
+            if (NUM_COLUMNS-column>=shipLength){
+                right='R';
+                direction.push_back('R');
             }
-            if (NUM_COLUMNS>=shipLength&&randomDirection==4){
+            if (column>=shipLength){
                 left='L';
+                direction.push_back('L');
             }
+            for (;randomDirection>direction.size();randomDirection--){
+                cout<<"i think im doing something \n";
+                cout<<randomDirection;
+            }
+            for (int i =0;i<4;i++){ // loop is just to see what is going on &&&&&&&&&&&&&&&&&&&&&&&&&
+                cout<<"direction #"<<i<<direction[i]<<'\n';
+            }
+            cout<<"Final random direction is: "<<randomDirection<<'\n';        
+            directionChoice=direction[randomDirection-1];
+            // random is working, check for collisions.
         }
+        // need a way to choose a random direction, can implement the directions into a vector, then choose a number that corresponds
         if ((directionChoice==down||directionChoice==up||directionChoice==left||directionChoice==right)&&directionChoice!=' '){
             choice = true;
         }    
         if (!choice){
             cout<<"Error, enter a valid direction."<<endl;
         }
-    // still am getting incorrect placement when upper right corner has a lot of ships and wanting to place in 1 a, could be an issue with the general top left board or maybe the collisions are still a problem.
+    //// still am getting incorrect placement when upper right corner has a lot of ships and wanting to place in 1 a, could be an issue with the general top left board or maybe the collisions are still a problem.
     }while (!choice);
     cout<<endl;//access the array to put starting position
     if (directionChoice==up){
         for (int i=shipLength;i>0;i--){   
-            board[i][col-'A'] = shipChoice;
+            board[i][column] = SHIP_SYMBOLS[manualNum];
         }
     }else if (directionChoice==down){
-        for (int i=row-1;i<shipLength+row-1;i++){         // this should be able to save the ships letter to the game board in a specific orientation.
-            board[i][col-'A'] = shipChoice;
+        for (int i=row;i<shipLength+row;i++){         // this should be able to save the ships letter to the game board in a specific orientation.
+            board[i][column] = SHIP_SYMBOLS[manualNum];
         }
             
     }else if (directionChoice==right){
         for (int i=0;i<shipLength;i++){   
-            board[row][col-'A'+i] = shipChoice;
+            board[row][column+i] = SHIP_SYMBOLS[manualNum];
         }
     }else if (directionChoice==left){
         for (int i=0;i<shipLength;i++){   
-            board[row][col-'A'-i] = shipChoice;
+            board[row][column-i] = SHIP_SYMBOLS[manualNum];
         }
     }
     updateGameBoard(board);
 
-    if (player ==2||(player==1&&placeType=='R')){
+    // if (player ==2||(player==1&&placeType=='R')){
 
-    }
+    // }
+    manualNum++;
     // write the code to randomely place the ships for everyone else to be able to use my stuff for now
 
 
