@@ -84,108 +84,98 @@ void shipPlacement(int player,char board[NUM_COLUMNS][NUM_ROWS],char placeType) 
              
     do  //this loop will display the direction choices and validate the direction chosen by player. directions will be displayed for each valid direction.
     {
-        if(player==1&&placeType=='M'){ //could be a better way to implement this code, allowing the choices to be easier
-            //bool good_direction= true;
-            cout<<"Choose a direction :\n";
-            int count=0;
-            if (NUM_COLUMNS-row>=shipLength){ //board[i][column] = shipChoice;
-                for (int i=0;i<shipLength;i++){
-                    if (board[row+i][column]=='*'){
-                        count++;
-                    }
-                }
-                if (count==shipLength){
-                    cout<<"D) down\n";
-                    down='D'; 
-                    slow(100); 
-                }
-            } 
-            if (row>=shipLength){
-                count=0;
-
-                for (int i=0;i<shipLength;i++){  // by using the same code that allows the ship to be placed, it should improve the validation that the spot is available.
-                    if (board[row-i][column] =='*'){
-                        count++;
-                    }   
-                }
-                if (count==shipLength){ 
-                    cout<<"U) up\n";
-                    up='U';
-                    slow(100);
-                }
-            }
-            if (NUM_COLUMNS-column>=shipLength){  
-                count=0;
-                for (int i=0;i<shipLength;i++){   
-                    if(board[row][column+i] =='*'){
-                        count++;                     
-                    }
-                }
-                if (count==shipLength){ 
-                    cout<<"R) right\n";
-                    right ='R'; 
-                    slow(100);                   
-                }
-            }
-            if (column>=shipLength){
-                count=0;
-                for (int i=0;i<shipLength;i++){      
-                    if (board[row][column-i] =='*'){
-                        count++;
-                    }
-                }
-                if (count==shipLength){ 
-                    cout<<"L) left\n";
-                    left='L';
-                    slow(100);
-                }
-            }
-            //if (){ // checks if ship has no directions to go
-            //}
-            cin>>directionChoice;
-            directionChoice=toupper(directionChoice);
-        }else{
-            slow(100); 
+        if ((player==1&&placeType=='R')||player==2){
             row = 1+rand()%10;
             column = 1+rand()%10;
             randomDirection =1+rand()%4;
-
-            cout<<"in the comp stuff\n";//   &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-            cout<< "row is"<<row<<'\n';  //&&&&&&&&&&&&&&&&&
-            cout<<"column is "<<column<<'\n';   //&&&&&&&&&&&&&&&&&&        
-            cout<<"random direction is "<< randomDirection<<'\n';  //&&&&&&&&&&&&&&&&&&&&
-            cout<<"in the comp stuff"<<'\n';//   &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-            
-            slow(100); 
-            vector<char>direction; // vector that can be modified to hold the different directions. seemed like a good way to hold the data.
-            // the four if statements assign directions to variables, and then get added to the direction vector to be chosen from.
-            if (NUM_COLUMNS-row>=shipLength){
-                down = 'D';
-                direction.push_back('D');
-            }
-            if (row>=shipLength){
-                up='U';
-                direction.push_back('U');
-            }
-            if (NUM_COLUMNS-column>=shipLength){
-                right='R';
-                direction.push_back('R');
-            }
-            if (column>=shipLength){
-                left='L';
-                direction.push_back('L');
-            }
-            for (;randomDirection>direction.size();randomDirection--){
-                cout<<"i think im doing something \n";
-                cout<<randomDirection;
-            }
-            for (int i =0;i<4;i++){ // loop is just to see what is going on &&&&&&&&&&&&&&&&&&&&&&&&&
-                cout<<"direction #"<<i<<direction[i]<<'\n';
-            }
-            cout<<"Final random direction is: "<<randomDirection<<'\n';        
-            directionChoice=direction[randomDirection-1];
-            // random is working, check for collisions.
         }
+        vector<char>direction; // vector that can be modified to hold the different directions. seemed like a good way to hold the data. used for random functionality
+        if (player==1&&placeType=='M'){
+            cout<<"Choose a direction :\n";            
+        }
+        int count=0;
+        if (NUM_COLUMNS-row>=shipLength){ //board[i][column] = shipChoice;
+            for (int i=0;i<shipLength;i++){
+                if (board[row+i][column]=='*'){
+                    count++;
+                }
+            }
+            if (count==shipLength){
+                if (player==1&&placeType=='M'){
+                    cout<<"D) down\n";
+                }else if(player==2||(player==1&&placeType=='R')){
+                    direction.push_back('D');
+                }
+                down='D'; 
+                slow(100); 
+            }
+        } 
+        if (row>=shipLength){
+            count=0;
+            for (int i=0;i<shipLength;i++){  // by using the same code that allows the ship to be placed, it should improve the validation that the spot is available.
+                if (board[row-i][column] =='*'){
+                    count++;
+                }   
+            }
+            if (count==shipLength){ 
+                if (player==1&&placeType=='M'){
+                    cout<<"U) up\n";
+                }else if(player==2||(player==1&&placeType=='R')){
+                    direction.push_back('U');
+                }
+                up='U';                
+                slow(100);
+            }
+        }
+        if (NUM_COLUMNS-column>=shipLength){  
+            count=0;
+            for (int i=0;i<shipLength;i++){   
+                if(board[row][column+i] =='*'){
+                    count++;                     
+                }
+            }
+            if (count==shipLength){ 
+                if (player==1&&placeType=='M'){
+                    cout<<"R) right\n";
+                }else if(player==2||(player==1&&placeType=='R')){
+                    direction.push_back('R');
+                }
+                right ='R'; 
+                slow(100);                   
+            }
+        }
+        if (column>=shipLength){
+            count=0;
+            for (int i=0;i<shipLength;i++){      
+                if (board[row][column-i] =='*'){
+                    count++;
+                }
+            }
+            if (count==shipLength){ 
+                if (player==1&&placeType=='M'){
+                    cout<<"L) left\n";
+                }else if(player==2||(player==1&&placeType=='R')){
+                    direction.push_back('L');
+                }
+                left='L';
+                slow(100);
+            }
+        }
+        //if (){ // checks if ship has no directions to go
+        //}
+        if (player==1&&placeType=='M'){
+            cin>>directionChoice;
+            directionChoice=toupper(directionChoice);            
+        }
+        ///////////////////////////////////////////////////////////////
+        if (player==2||(player==1&&placeType=='R')){
+            slow(100);   
+            for (size_t i=randomDirection;i>direction.size();i--){
+                randomDirection--;
+            }    
+            directionChoice=direction[randomDirection-1];            
+        }
+        // random is working, check for collisions.
         // need a way to choose a random direction, can implement the directions into a vector, then choose a number that corresponds
         if ((directionChoice==down||directionChoice==up||directionChoice==left||directionChoice==right)&&directionChoice!=' '){
             choice = true;
