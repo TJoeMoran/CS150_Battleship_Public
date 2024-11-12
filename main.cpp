@@ -8,7 +8,6 @@
 
 #include <iostream>
 #include "battleship.h"
-#include "kaelinFile.h"
 
 using namespace std;
 
@@ -17,7 +16,7 @@ int main()
 {
     //Luke stuff so far
     char enter='e';
-    char board[NUM_COLS][NUM_ROWS];
+    char board[NUM_COLUMNS][NUM_ROWS];
     welcomeScreen();
     while (enter !='\n')
     {
