@@ -26,31 +26,31 @@ int main()
     displayBoard(board);
     // Thads stuff, not fully working, so if you want to, you can comment this section out &&&&&&&&&&&&&&&&&&&&&&&&&&
 
-    // char shipChoice, ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';
-    // int startShipCount=0,length=0,startPlayer,currentPlayer;
-    // // char board[NUM_COLUMNS][NUM_ROWS]; 
-    // srand(time(NULL)); startPlayer = 1+rand()%2; currentPlayer=startPlayer; \
+    int startPlayer,currentPlayer;
+    char placeType=' ';
+    int playersPlace=0; 
+    srand(time(NULL)); startPlayer = 1+rand()%2; 
+    currentPlayer=startPlayer; 
 
-    // //superSimpleGameBoard(board); //luke now has a functioning board
-    
-    // for (int i=0;i<3;i++) //start up, allows players to place all ships
-    // {
-    //     cout<<"Player #"<<currentPlayer<<endl;
-    //     for (int j=0; startShipCount<5;j++)
-    //     {
-    //         shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
-    //         shipPlacement(shipChoice, length, currentPlayer, board, ship1, ship2, ship3, ship4, ship5);
-    //     }
-    //     updateGameBoard(board);
-    //     if(currentPlayer==1)     //will alternate the players
-    //     {
-    //         currentPlayer=2;
-    //     }
-    //     else if(currentPlayer==2)
-    //     {
-    //         currentPlayer=1;
-    //     }        
-    // }//                                                                                  &&&&&&&&&&&&&&&&&&&&&&&&&&&
+    while (playersPlace<2){
+        cout<<"Player #"<<currentPlayer<<endl;
+        slow(50);
+        //ship placement m/r 
+        cout<< "Would you like to place manually or randomly? (M/R)\n";
+        cin>>placeType;
+        placeType=toupper(placeType);
+        for (int j=0; j<5;j++)
+        {
+            shipPlacement(currentPlayer,board,placeType);
+            //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
+        }
+        if(currentPlayer==1){     //will alternate the players
+            currentPlayer=2;
+        }else if(currentPlayer==2){
+            currentPlayer=1;
+        }         
+    }                                                                      
+                                                            //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
 
     //Joseph's stuff
