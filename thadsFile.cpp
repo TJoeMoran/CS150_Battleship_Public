@@ -25,40 +25,40 @@
 #include "battleship.h"
 
 
-int main(){
-    char shipChoice=' ';
-    char ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';
-    int startShipCount=0,length=0,startPlayer=-1,currentPlayer=-1;
-    char board[NUM_COLUMNS][NUM_ROWS];  
-    superSimpleGameBoard(board);
-    srand(time(NULL)); 
-    startPlayer = 1;     //1+rand()%2; 
-    currentPlayer=startPlayer; 
-        for (int i=0;i<3;i++){ // start up, allows players to place all ships
-    }
+// int main(){
+//     char shipChoice=' ';
+//     char ship1=' ',ship2=' ', ship3=' ', ship4=' ',ship5=' ';
+//     int startShipCount=0,length=0,startPlayer=-1,currentPlayer=-1;
+//     char board[NUM_COLUMNS][NUM_ROWS];  
+//     superSimpleGameBoard(board);
+//     srand(time(NULL)); 
+//     startPlayer = 1;     //1+rand()%2; 
+//     currentPlayer=startPlayer; 
+//         for (int i=0;i<3;i++){ // start up, allows players to place all ships
+//     }
 
-    for (int i=0;i<3;i++) //start up, allows players to place all ships
-    {
-        cout<<"Player #"<<currentPlayer<<endl;
-        slow(50);
-        //ship placement m/r
-        for (int j=0; startShipCount<5;j++)
-        {
-            shipPlacement(shipChoice, length, currentPlayer, board, ship1,ship2,ship3,ship4,ship5);
-            //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
+//     for (int i=0;i<3;i++) //start up, allows players to place all ships
+//     {
+//         cout<<"Player #"<<currentPlayer<<endl;
+//         slow(50);
+//         //ship placement m/r
+//         for (int j=0; startShipCount<5;j++)
+//         {
+//             shipPlacement(shipChoice, length, currentPlayer, board, ship1,ship2,ship3,ship4,ship5);
+//             //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
 
-        }
-        updateGameBoard(board);
-        if(currentPlayer==1)     //will alternate the players
-        {
-            currentPlayer=2;
-        }
-        else if(currentPlayer==2)
-        {
-            currentPlayer=1;
-        }        
-    }//   
-}
+//         }
+//         updateGameBoard(board);
+//         if(currentPlayer==1)     //will alternate the players
+//         {
+//             currentPlayer=2;
+//         }
+//         else if(currentPlayer==2)
+//         {
+//             currentPlayer=1;
+//         }        
+//     }//   
+// }
 /**
  * @brief Asks the user for a ship choice and then checks if the choice is valid
  * 

@@ -17,18 +17,18 @@
  */
 bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col)
 {
-    int rowIndex = row - 'a';
+    int rowIndex = row - 'A';
 cout << "Row Index = " <<rowIndex<<endl;
     //check that row and column are in proper range
     if(rowIndex >= 0 && rowIndex <= 9 && col >= 1 && col <= 10)
     {
         //check that move is available
-        if(boardArray[rowIndex][col-1] == 'X' || boardArray[rowIndex][col-1] == 'M')
+        if(boardArray[rowIndex][col-1] != 'X' && boardArray[rowIndex][col-1] != 'M')
         {
-            return false;
+            return true;
         }
     }
-    return true;
+    return false;
 }
 
 int updateBoard(char boardArray[][NUM_COLUMNS], char row, int col)
@@ -109,10 +109,40 @@ bool updateShipSize(int shipSizeArray[], int num)
 //             direction = 'r';
 //         }
 //         //place each ship
-//         for(int j = 0; j < SHIP_SIZES[i]; j++)
+//         if(direction == 'u')
 //         {
-//             boardArray[startRow][startCol] = SHIP_SYMBOLS[i];
+//             for(int j = 0; j < SHIP_SIZES[i]; j++)
+//             {
+//                 if(boardArray[startRow-j][startCol] == '*')
+//                 {
+//                     boardArray[startRow-j][startCol] = SHIP_SYMBOLS[i];
+//                 }
+                
+//             }
+
 //         }
+//         else if(direction == 'd')
+//         {
+//             for(int j = 0; j < SHIP_SIZES[i]; j++)
+//             {
+//                 boardArray[startRow+j][startCol] = SHIP_SYMBOLS[i];
+//             }
+//         }
+//         else if(direction == 'l')
+//         {
+//             for(int j = 0; j < SHIP_SIZES[i]; j++)
+//             {
+//                 boardArray[startRow][startCol-j] = SHIP_SYMBOLS[i];
+//             }
+//         }
+//         else
+//         {
+//             for(int j = 0; j < SHIP_SIZES[i]; j++)
+//             {
+//                 boardArray[startRow][startCol+j] = SHIP_SYMBOLS[i];
+//             }
+//         }
+
 //     }
 // }
 

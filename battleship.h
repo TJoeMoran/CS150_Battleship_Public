@@ -27,7 +27,7 @@ const int NUM_SHIPS = 5;
 
 //ships' information in 3 parallel arrays
 const string SHIP_NAMES[] = {"carrier", "battleship", "cruiser", "submarine", "destroyer"};
-const char SHIP_SYMBOLS[] = {'c', 'b', 'r', 's', 'd'};
+const char SHIP_SYMBOLS[] = {'C', 'B', 'R', 'S', 'D'};
 const int SHIP_SIZES[] = {5, 4, 3, 3, 2};
 
 //Thad's functions
