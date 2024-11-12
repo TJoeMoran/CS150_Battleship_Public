@@ -31,7 +31,7 @@ cout << "Row Index = " <<rowIndex<<endl;
     return false;
 }
 
-int updateBoard(char boardArray[][NUM_COLUMNS], char row, int col)
+int updateBoardIfHit(char boardArray[][NUM_COLUMNS], char row, int col)
 {
     int rowIndex = row - 'A';
     //check for hit
@@ -39,37 +39,12 @@ int updateBoard(char boardArray[][NUM_COLUMNS], char row, int col)
     {
         if(boardArray[rowIndex][col-1] == SHIP_SYMBOLS[i])
         {
-            boardArray[rowIndex][col-1] == 'X';
+            boardArray[rowIndex][col-1] = 'X';
             return i;
         }
     }
-    boardArray[rowIndex][col-1] == 'M';
+    boardArray[rowIndex][col-1] = 'M';
     return -1;
-    // if(boardArray[rowIndex][col-1] == 'C')
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 0;
-    // }
-    // else if(boardArray[rowIndex][col-1] == 'B')
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 1;
-    // }
-    // else if(boardArray[rowIndex][col-1] == 'R')
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 2;
-    // }
-    // else if(boardArray[rowIndex][col-1] == 'S')
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 3;
-    // }
-    // else
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 4;
-    // }
 }
 
 bool updateShipSize(int shipSizeArray[], int num)

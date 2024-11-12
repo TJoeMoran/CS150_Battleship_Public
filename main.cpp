@@ -32,7 +32,7 @@ int main()
     srand(time(NULL)); startPlayer = 1+rand()%2; 
     currentPlayer=startPlayer; 
 
-    while (playersPlace<2){
+    if(currentPlayer == 1 && placeType == 'M'){
         cout<<"Player #"<<currentPlayer<<endl;
         slow(50);
         //ship placement m/r 
@@ -89,10 +89,20 @@ int main()
             colNum = 1+rand()%10;
             rowChar = rand()%10 + 'A';
             cout << "Computer takes random shot\n";
+            //validate that shot is on the board and is available
+            bool availableShot = checkShotIsAvailable(board, rowChar, colNum);
+            while(availableShot == false)
+            {
+                cout << "Invalid shot - please try again.\n";
+                cout << "Enter your shot (row number and column separated by a space): ";
+                cin >> rowChar >> colNum;
+                rowChar = toupper(rowChar);
+                availableShot = checkShotIsAvailable(board, rowChar, colNum);
+            } 
         }
 
         //update game board
-        int shipHit = updateBoard(board, rowChar, colNum);
+        int shipHit = updateBoardIfHit(board, rowChar, colNum);
 
         //report result of shot
         if(shipHit == -1)

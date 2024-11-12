@@ -52,7 +52,7 @@
 //     }          
 // }
 
-void shipPlacement(int player,char board[NUM_COLUMNS][NUM_ROWS],char placeType) //need to add the game board array, and maybe its size (10*10) but could modulate
+void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the game board array, and maybe its size (10*10) but could modulate
 {
     static int manualNum=0; // this can keep track of what ship we are on, allowing to place all of the ships without needing so many parameters and extra lines.
     int row=0, column=0,shipLength=SHIP_SIZES[manualNum];    
@@ -255,6 +255,10 @@ void updateGameBoard(char board[NUM_COLUMNS][NUM_ROWS])
     cout<<endl;
 }
 
+void randomShipPlacement(int player, char board[NUM_COLUMNS][NUM_ROWS])
+{
+
+}
 
 void slow(int speed){
     this_thread::sleep_for(chrono::milliseconds(speed)); 

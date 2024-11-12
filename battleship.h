@@ -33,14 +33,15 @@ const int SHIP_SIZES[] = {5, 4, 3, 3, 2};
 
 //Thad's functions
 void shipChoice();
-void shipPlacement(int player,char board[NUM_COLUMNS][NUM_ROWS],char placeType);
+void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]);
+void randomShipPlacement(int player, char board[NUM_COLUMNS][NUM_ROWS]);
 void superSimpleGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
 void updateGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
 void slow(int speed);
 
 //Joseph's functions
 bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col);
-int updateBoard(char boardArray[][NUM_COLUMNS], char row, int col);
+int updateBoardIfHit(char boardArray[][NUM_COLUMNS], char row, int col);
 bool updateShipSize(int shipSizeArray[], int num);
 // void placeShips(char boardArray[NUM_ROWS][NUM_COLUMNS]);
 // void initializeBoard(char boardArray[NUM_ROWS][NUM_COLUMNS]);
