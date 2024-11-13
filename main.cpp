@@ -14,6 +14,11 @@ using namespace std;
 
 int main()
 {
+    ofstream outputFile;
+    outputFile.open("battleship.log");
+    outputCurrentMove(&outputFile);
+    outputStats(&outputFile); 
+
     //Luke stuff so far
     char enter='e';
     char board[NUM_COLUMNS][NUM_ROWS];
@@ -41,7 +46,7 @@ int main()
         placeType=toupper(placeType);
         for (int j=0; j<5;j++)
         {
-            shipPlacement(currentPlayer,board,placeType);
+            //shipPlacement(currentPlayer,board,placeType);
             //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
         }
         if(currentPlayer==1){     //will alternate the players
