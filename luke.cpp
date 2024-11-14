@@ -52,7 +52,7 @@ void welcomeScreen()
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
 
-        usleep(50000);
+        usleep(50000); // changed from 250000 to 50000 for testing -Thad
     }
     
     cout<<endl<<endl;
@@ -91,10 +91,10 @@ void initializeBoard(char board[][NUM_COLUMNS])
  */
 void displayBoard(const char board[][NUM_COLUMNS])
 {
-    cout<<"  0 1 2 3 4 5 6 7 8 9"<<endl;
+    cout<<"  1 2 3 4 5 6 7 8 9 10"<<endl; // changed the row and column names so we can use them with other functions -Thad
     for (int i = 0; i<NUM_ROWS; i++)
     {
-        cout<<i<<" ";
+        cout<<(static_cast<char>('A'+i))<<" ";
         for (int j = 0; j<NUM_COLUMNS; j++)
         {
             cout<<board[i][j]<<" ";

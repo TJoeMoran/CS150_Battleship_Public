@@ -32,10 +32,39 @@ int main()
     // Thads stuff, not fully working, so if you want to, you can comment this section out &&&&&&&&&&&&&&&&&&&&&&&&&&
 
     int startPlayer,currentPlayer;
-    char placeType=' ';
-    int playersPlace=0; 
+    char placeType='R';
+    int playersPlaced=0; 
     srand(time(NULL)); startPlayer = 1+rand()%2; 
     currentPlayer=startPlayer; 
+
+    currentPlayer = 1;
+    while (playersPlaced<2){
+        if (currentPlayer==1){
+            cout<<"Player #"<<currentPlayer<<endl;
+            slow(50);
+            do{
+                cout<< "Would you like to place manually or randomly? (M/R)\n"; //will call a random or manual function.
+                cin>>placeType;
+                placeType=toupper(placeType);  
+                //cout <<placeType;   //&&&&&&&&&&&&&&&&&&&&&&&&&&&
+                if (placeType!='R'&&placeType!='M'){
+                    cout<<"Error, "<<placeType<<" is not an option.\n";
+                }   
+            }while (placeType!='R'&&placeType!='M');          
+            for (int j=0; j<5;j++){
+                //cout<<"ship length is "<<SHIP_SIZES[j]<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&
+                if (placeType=='M'){
+                    manualShipPlacement(board);
+                }else{
+                    cout<<"potential bug-1"<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+                    randomShipPlacement(board);
+                }        
+            }   
+        }else{
+            cout<<"player 2"<<endl;
+            randomShipPlacement(board);
+            // call random function for 
+        }                                                                      
 
     if(currentPlayer == 1 && placeType == 'M'){
         cout<<"Player #"<<currentPlayer<<endl;
@@ -53,13 +82,39 @@ int main()
             currentPlayer=2;
         }else if(currentPlayer==2){
             currentPlayer=1;
-        }         
-    }                                                                      
-                                                            //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+        }      
+        playersPlaced++;              
+    }
+                                             //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
 
     //Joseph's stuff
     //start of main game loop
+
+    //Anything beyond the initial setup and display can go in this loop.
+    //Comment out any of this code if you need to - some of it doesn't work
+    // char shipChoice,
+    //      ship1=' ',
+    //      ship2=' ', 
+    //      ship3=' ', 
+    //      ship4=' ',
+    //      ship5=' ';
+    // int startShipCount = 0,
+    //     length = 0,
+    //     startPlayer,
+    //     currentPlayer;
+    // char board[NUM_COLUMNS][NUM_ROWS]; 
+
+    // srand(time(NULL)); //choose randomly who starts first
+    // startPlayer = 1+rand()%2; 
+    // currentPlayer=startPlayer;   
+    currentPlayer = 1;
+
+    //superSimpleGameBoard(board); //display starting board
+    // initializeBoard(board);
+    // displayBoard1(board);
+
+
     while(true)
     {
         // initializeBoard(board);
@@ -141,6 +196,7 @@ int main()
         {
             cout << "You sunk the " <<SHIP_NAMES[shipHit]<< "!\n";
         }
+    }
     }
     return 0;
 }
