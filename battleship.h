@@ -13,6 +13,7 @@
 #define BATTLESHIP_H
 
 #include <iostream>
+#include <fstream>
 #include <cstdlib>
 #include <iomanip>
 #include <vector>
@@ -54,8 +55,8 @@ void displayBoard(const char board[][NUM_COLUMNS]);
 
 //Kaelin's functions
 bool isWinner(char board[NUM_COLUMNS][NUM_ROWS]);
-void outputCurrentMove();
-void outputStats();
+void outputCurrentMove(ofstream* outputFile);
+void outputStats(ofstream* outputFile);
 bool destroyedShip(int remainingShipLength);
 
 #endif
