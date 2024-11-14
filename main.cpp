@@ -41,7 +41,7 @@ int main()
         placeType=toupper(placeType);
         for (int j=0; j<5;j++)
         {
-            shipPlacement(currentPlayer,board,placeType);
+            manualShipPlacement(board);
             //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
         }
         if(currentPlayer==1){     //will alternate the players
