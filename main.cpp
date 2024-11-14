@@ -197,5 +197,6 @@ int main()
             cout << "You sunk the " <<SHIP_NAMES[shipHit]<< "!\n";
         }
     }
+    }
     return 0;
 }

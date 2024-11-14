@@ -1,5 +1,4 @@
 #include "battleship.h"
-#include "kaelinFile.h"
 
 
 bool isWinner(char board[NUM_COLUMNS][NUM_ROWS])
