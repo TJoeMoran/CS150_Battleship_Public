@@ -33,9 +33,10 @@ const int SHIP_SIZES[] = {5, 4, 3, 3, 2};
 
 //Thad's functions
 void shipChoice();
-void shipPlacement(int player,char board[NUM_COLUMNS][NUM_ROWS],char placeType);
+void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]);
+void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]);
 void superSimpleGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
-void updateGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
+void updateBoardWithShips(char board[NUM_COLUMNS][NUM_ROWS]);
 void slow(int speed);
 
 //Joseph's functions

@@ -27,30 +27,46 @@ int main()
     // Thads stuff, not fully working, so if you want to, you can comment this section out &&&&&&&&&&&&&&&&&&&&&&&&&&
 
     int startPlayer,currentPlayer;
-    char placeType=' ';
-    int playersPlace=0; 
+    char placeType='R';
+    int playersPlaced=0; 
     srand(time(NULL)); startPlayer = 1+rand()%2; 
     currentPlayer=startPlayer; 
-
-    while (playersPlace<2){
-        cout<<"Player #"<<currentPlayer<<endl;
-        slow(50);
-        //ship placement m/r 
-        cout<< "Would you like to place manually or randomly? (M/R)\n";
-        cin>>placeType;
-        placeType=toupper(placeType);
-        for (int j=0; j<5;j++)
-        {
-            shipPlacement(currentPlayer,board,placeType);
-            //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
-        }
+    currentPlayer = 1;
+    while (playersPlaced<2){
+        if (currentPlayer==1){
+            cout<<"Player #"<<currentPlayer<<endl;
+            slow(50);
+            do{
+                cout<< "Would you like to place manually or randomly? (M/R)\n"; //will call a random or manual function.
+                cin>>placeType;
+                placeType=toupper(placeType);  
+                //cout <<placeType;   //&&&&&&&&&&&&&&&&&&&&&&&&&&&
+                if (placeType!='R'&&placeType!='M'){
+                    cout<<"Error, "<<placeType<<" is not an option.\n";
+                }   
+            }while (placeType!='R'&&placeType!='M');          
+            for (int j=0; j<5;j++){
+                //cout<<"ship length is "<<SHIP_SIZES[j]<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&
+                if (placeType=='M'){
+                    manualShipPlacement(board);
+                }else{
+                    cout<<"potential bug-1"<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+                    randomShipPlacement(board);
+                }        
+            }   
+        }else{
+            cout<<"player 2"<<endl;
+            randomShipPlacement(board);
+            // call random function for 
+        }                                                                      
         if(currentPlayer==1){     //will alternate the players
             currentPlayer=2;
         }else if(currentPlayer==2){
             currentPlayer=1;
-        }         
-    }                                                                      
-                                                            //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+        }      
+        playersPlaced++;              
+    }
+                                             //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
 
     //Joseph's stuff
@@ -78,25 +94,7 @@ int main()
     // initializeBoard(board);
     // displayBoard1(board);
 
-    for (int i = 0; i < 2; i++) //start up, allows players to place all ships
-    {
-        cout<<"Player #"<<currentPlayer<<endl;
-        // for (int j = 0; startShipCount < 5; j++)
-        // {
-        //     shipChoice = shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
-        //     shipPlacement(shipChoice, length, currentPlayer, board);
-        // }
-        // placeShips(board);
-        updateGameBoard(board);
-        if(currentPlayer==1)     //will alternate the players
-        {
-            currentPlayer=2;
-        }
-        else if(currentPlayer==2)
-        {
-            currentPlayer=1;
-        }        
-    }
+
 
     while(true)
     {
