@@ -222,17 +222,19 @@ void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
     char directionChoice=' ';
     size_t randomDirection=0;
     char up=' ',down=' ',right=' ',left=' ';
+    int count=0;    
+    vector<char>direction; // vector that can be modified to hold the different directions. seemed like a good way to hold the data. used for random functionality    
     
-    column = rand()%10;
-    row = rand()%10;
-    randomDirection =1+rand()%4;
-    cout<<column<<row<<randomDirection<<endl;    //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-    slow(100);
-    cout<<"potential bug0"<<endl;       //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-    vector<char>direction; // vector that can be modified to hold the different directions. seemed like a good way to hold the data. used for random functionality
-    int count=0;
-    cout<<"potential bug1"<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-    if (NUM_COLUMNS-column>=shipLength){ //board[i][row] = shipChoice;
+    do {
+        column = rand()%10;  // 11/14 - check that the ships arent at the end of the array/past it, either by setting the end of the array value and making sure that we are smaller, or by saying that if row<0||row>9
+        row = rand()%10;
+        randomDirection =1+rand()%4;
+        if(board[row][column]!='-'){
+            cout<<"There was an issue with the first spot, choosing another spot."<<endl;
+        }
+    }while(board[row][column]!='-');
+
+    if (NUM_ROWS-row>=shipLength){ //board[i][row] = shipChoice;
         for (int i=0;i<shipLength;i++){
             if (board[row+i][column]=='-'){
                 count++;
@@ -240,12 +242,10 @@ void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
         }
         if (count==shipLength){
             direction.push_back('D');
-            cout<<"down"<<endl;
             down='D'; 
-            slow(100); 
         }
     } 
-    if (column>=shipLength){
+    if (row>=shipLength){
         count=0;
         for (int i=0;i<shipLength;i++){  // by using the same code that allows the ship to be placed, it should improve the validation that the spot is available.
             if (board[row-i][column] =='-'){
@@ -254,12 +254,10 @@ void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
         }
         if (count==shipLength){ 
             direction.push_back('U');
-            cout<<"up"<<endl;
             up='U';                
-            slow(100);
         }
     }
-    if (NUM_COLUMNS-row>=shipLength){  
+    if (NUM_COLUMNS-column>=shipLength){  
         count=0;
         for (int i=0;i<shipLength;i++){   
             if(board[row][column+i] =='-'){
@@ -268,12 +266,10 @@ void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
         }
         if (count==shipLength){ 
             direction.push_back('R');
-            cout<<"right"<<endl;
-            right ='R'; 
-            slow(100);                   
+            right ='R';                 
         }
     }
-    if (row>=shipLength){
+    if (column>=shipLength){
         count=0;
         for (int i=0;i<shipLength;i++){      
             if (board[row][column-i] =='-'){
@@ -282,37 +278,14 @@ void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
         }
         if (count==shipLength){ 
             direction.push_back('L');
-            cout<<"left"<<endl;
             left='L';
-            slow(100);
         }
-    }
-    slow(100);   
-    cout<<"potential bug2"<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-    
-    // another way to implement the random choice without a vector
-    bool dir; //will tell if the 
-    for (int i =0;dir=false;i++){
-
-    }
-    //reverse this order so it is rd 4-1 not rd 1-4
-    if (down == 'D'||up=='U'||right=='R'||left=='L'){
-        randomDirection=1;
-    }else if ((down == 'D'&&up=='U')||(down == 'D'&&right=='R')||(down == 'D'&&left=='L')||(up=='U'&&right=='R')||(up=='U'&&left=='L')||(right=='R'&&left=='L')){
-        randomDirection=2;
-    }else if ((down == 'D'&&up=='U'&&right=='R')||(down == 'D'&&up=='U'&&left=='L')||(right=='R'&&up=='U'&&left=='L')){
-        randomDirection=3;
-    }else if (left=='L'&&down == 'D'&&up=='U'&&right=='R'){
-        randomDirection=4;
-    }else{
-        cout<<"no available directions"<<endl;
-    }
+    } 
 
     if (randomDirection>direction.size()){ // sets the size of the random no larger than the vector size.
         randomDirection=direction.size();
     }   
-    directionChoice=direction[randomDirection-1]; 
-    cout<<directionChoice<<endl;                  // might be here buuuuuuuuuuuuuuuuuuuuuug          
+    directionChoice=direction[randomDirection-1];       
     if (directionChoice==up){
         for (int i=0;i<shipLength;i++){   
             board[row-i][column] = SHIP_SYMBOLS[manualNum];
@@ -330,7 +303,6 @@ void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
             board[row][column-i] = SHIP_SYMBOLS[manualNum];
         }
     }
-    displayBoard(board);
     manualNum++;
 }
 

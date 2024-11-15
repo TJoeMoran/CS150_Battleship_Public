@@ -56,35 +56,23 @@ int main()
                 if (placeType=='M'){
                     manualShipPlacement(board);
                 }else{
-                    cout<<"potential bug-1"<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
                     randomShipPlacement(board);
                 }        
             }   
         }else{
             cout<<"player 2"<<endl;
             randomShipPlacement(board);
-            // call random function for 
-        }                                                                      
-
-    if(currentPlayer == 1 && placeType == 'M'){
-        cout<<"Player #"<<currentPlayer<<endl;
-        slow(50);
-        //ship placement m/r 
-        cout<< "Would you like to place manually or randomly? (M/R)\n";
-        cin>>placeType;
-        placeType=toupper(placeType);
-        for (int j=0; j<5;j++)
-        {
-            //shipPlacement(currentPlayer,board,placeType);
-            //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
         }
         if(currentPlayer==1){     //will alternate the players
             currentPlayer=2;
         }else if(currentPlayer==2){
             currentPlayer=1;
         }      
-        playersPlaced++;              
+        playersPlaced++;          
+          
+        displayBoard(board); //can change to the computer board later, this is just to show us the random placements so we know it is working                                                                    
     }
+            
                                              //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
 
@@ -197,6 +185,6 @@ int main()
             cout << "You sunk the " <<SHIP_NAMES[shipHit]<< "!\n";
         }
     }
-    }
+    
     return 0;
 }

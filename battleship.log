@@ -1,0 +1,13 @@
+Player1: 1,1 hit Sunk sub
+Player1 wins!
+*** Player1 Stats ***
+Number of Hits   :   10
+Number of Misses :   10
+Total Shots      :   20
+Hit/Miss Ratio   :   0.500%
+
+*** Player2 Stats ***
+Number of Hits   :   30
+Number of Misses :   50
+Total Shots      :   80
+Hit/Miss Ratio   :   0.375%
