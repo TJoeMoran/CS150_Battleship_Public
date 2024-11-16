@@ -24,7 +24,7 @@ const int SHIP_SIZES[] = {5, 4, 3, 3, 2};
 
 void welcomeScreen();
 void initializeBoard(char board[][NUM_COLS]);
-void displayBoard(const char board[][NUM_COLS]);
+void displayBoard(const char board[][NUM_COLS], bool showShips);
 
 
 #endif
