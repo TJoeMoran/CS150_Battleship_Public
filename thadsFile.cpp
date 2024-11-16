@@ -83,7 +83,7 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
     {
         cout<<"Choose a direction :\n";            
         int count=0;
-        if (NUM_COLUMNS-column>=shipLength){ //board[i][row] = shipChoice;
+        if (NUM_ROWS-(row)>=shipLength){ //board[i][row] = shipChoice;
             for (int i=0;i<shipLength;i++){
                 if (board[row+i][column]=='-'){
                     count++;
@@ -92,10 +92,10 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
             if (count==shipLength){
                 cout<<"D) down\n";
                 down='D'; 
-                slow(100); 
+                //slow(100); 
             }
         } 
-        if (column>=shipLength){
+        if ((row+1)>=shipLength){
             count=0;
             for (int i=0;i<shipLength;i++){  // by using the same code that allows the ship to be placed, it should improve the validation that the spot is available.
                 if (board[row-i][column] =='-'){
@@ -105,10 +105,10 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
             if (count==shipLength){ 
                 cout<<"U) up\n";
                 up='U';                
-                slow(100);
+                //slow(100);
             }
         }
-        if (NUM_COLUMNS-row>=shipLength){  
+        if (NUM_COLUMNS-column>=shipLength){  
             count=0;
             for (int i=0;i<shipLength;i++){   
                 if(board[row][column+i] =='-'){
@@ -121,7 +121,7 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
                 slow(100);                   
             }
         }
-        if (row>=shipLength){
+        if ((column+1)>=shipLength){
             count=0;
             for (int i=0;i<shipLength;i++){      
                 if (board[row][column-i] =='-'){
@@ -136,8 +136,8 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
         }
         //if (){ // checks if ship has no directions to go
         //}
-            cin>>directionChoice;
-            directionChoice=toupper(directionChoice);            
+        cin>>directionChoice;
+        directionChoice=toupper(directionChoice);            
         ///////////////////////////////////////////////////////////////
         
         // random is working, check for collisions.
@@ -168,11 +168,13 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
             board[row][column-i] = SHIP_SYMBOLS[manualNum];
         }
     }
-    displayPlayerBoard(board);
+    //displayPlayerBoard(board); //may be better to redisplay the board in main
+
     // if (player ==2||(player==1&&placeType=='R')){
 
     // }
     manualNum++;
+    system("clear");
     // write the code to randomely place the ships for everyone else to be able to use my stuff for now
 }
 
