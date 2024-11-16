@@ -26,6 +26,7 @@ using namespace std;
 const int NUM_COLUMNS=10;
 const int NUM_ROWS=10;
 const int NUM_SHIPS = 5;
+const int NUM_PLAYERS = 2;
 
 //ships' information in 3 parallel arrays
 const string SHIP_NAMES[] = {"carrier", "battleship", "cruiser", "submarine", "destroyer"};

@@ -22,9 +22,7 @@ int main()
     //Luke stuff so far
     char enter='e';
     char playerBoard[NUM_COLUMNS][NUM_ROWS];
-    char playerDisplay[NUM_COLUMNS][NUM_ROWS];
     char computerBoard[NUM_COLUMNS][NUM_ROWS];
-    char computerDisplay[NUM_COLUMNS][NUM_ROWS];
     welcomeScreen();
     while (enter !='\n')
     {
@@ -34,13 +32,11 @@ int main()
 
     //initialize all board arrays
     initializeBoard(playerBoard);
-    initializeBoard(playerDisplay);
     initializeBoard(computerBoard);
-    initializeBoard(computerDisplay);
 
     //display screen board arrays
-    displayPlayerBoard(playerDisplay);
-    displayComputerBoard(computerDisplay);
+    displayPlayerBoard(playerBoard);
+    displayComputerBoard(computerBoard);
 
     // Thads stuff, not fully working, so if you want to, you can comment this section out &&&&&&&&&&&&&&&&&&&&&&&&&&
 
@@ -49,44 +45,67 @@ int main()
     int playersPlaced=0; 
     srand(time(NULL)); 
     startPlayer = 1+rand()%2; 
-    currentPlayer=startPlayer; 
+    //currentPlayer=startPlayer; 
 
-    while (playersPlaced<2){
-        if (currentPlayer==1){
-            cout<<"Player #"<<currentPlayer<<endl;
-            slow(50);
-            do{
-                cout<< "Would you like to place manually or randomly? (M/R)\n"; //will call a random or manual function.
-                cin>>placeType;
-                placeType=toupper(placeType);  
-                //cout <<placeType;   //&&&&&&&&&&&&&&&&&&&&&&&&&&&
-                if (placeType!='R'&&placeType!='M'){
-                    cout<<"Error, "<<placeType<<" is not an option.\n";
-                }   
-            }while (placeType!='R'&&placeType!='M');  
-
-            for (int j=0; j<5;j++){
-                //cout<<"ship length is "<<SHIP_SIZES[j]<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&
-                if (placeType=='M'){
-                    manualShipPlacement(playerBoard);
-                }else{
-                    randomShipPlacement(board);
-                }        
-            }   
-        }else{
-            cout<<"player 2"<<endl;
-            randomShipPlacement(board);
+    cout<<"Player #1 - place ships\n";
+    //get manual or random choice
+    while(true)
+    {
+        cout<< "Would you like to place manually or randomly? (M/R)\n"; //will call a random or manual function later
+        cin>>placeType;
+        placeType=toupper(placeType);  
+        if(placeType == 'R' || placeType == 'M')
+        {
+            break;
         }
-        if(currentPlayer==1){     //will alternate the players
-            currentPlayer=2;
-        }else if(currentPlayer==2){
-            currentPlayer=1;
-        }      
-        playersPlaced++;          
-          
-        displayBoard(board); //can change to the computer board later, this is just to show us the random placements so we know it is working                                                                    
+        else
+        {
+            cout<<"Error, "<<placeType<<" is not an option.\n";
+        }   
     }
-            
+
+    //place ships for player #1
+    if (placeType=='M')
+    {
+        for(int j = 0; j < 5; j++)
+        {
+            manualShipPlacement(playerBoard);
+            //update boards after each ship placement
+            displayPlayerBoard(playerBoard);
+            displayComputerBoard(computerBoard);
+        }
+    }
+    else
+    {
+        for(int j = 0; j < 5; j++)
+        {
+            randomShipPlacement(playerBoard);
+        }
+    }
+    //update board after random placement
+    displayPlayerBoard(playerBoard);
+    
+    //place ships for player #2
+    for(int j = 0; j < 5; j++)
+    {
+        randomShipPlacement(computerBoard);
+    }
+    //update board after player 2 ship placement
+    displayComputerBoard(computerBoard);
+
+    //alternate players
+    // if(currentPlayer==1)
+    // {
+    //     currentPlayer=2;
+    // }
+    // else if(currentPlayer==2)
+    // {
+    //     currentPlayer=1;
+    // }      
+    //playersPlaced++;          
+        
+    // displayPlayerBoard(playerBoard); //can change to the computer board later, this is just to show us the random placements so we know it is working                                                                    
+    // displayComputerBoard(computerBoard);        
                                              //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
 
@@ -110,7 +129,7 @@ int main()
     // srand(time(NULL)); //choose randomly who starts first
     // startPlayer = 1+rand()%2; 
     // currentPlayer=startPlayer;   
-    currentPlayer = 1;
+    //currentPlayer = 1;
 
     //superSimpleGameBoard(board); //display starting board
     // initializeBoard(board);
