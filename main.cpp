@@ -21,23 +21,36 @@ int main()
 
     //Luke stuff so far
     char enter='e';
-    char board[NUM_COLUMNS][NUM_ROWS];
+    char playerBoard[NUM_COLUMNS][NUM_ROWS];
+    char playerDisplay[NUM_COLUMNS][NUM_ROWS];
+    char computerBoard[NUM_COLUMNS][NUM_ROWS];
+    char computerDisplay[NUM_COLUMNS][NUM_ROWS];
     welcomeScreen();
     while (enter !='\n')
     {
         cin.get(enter);
+        system("clear");
     }
-    initializeBoard(board);
-    displayBoard(board);
+
+    //initialize all board arrays
+    initializeBoard(playerBoard);
+    initializeBoard(playerDisplay);
+    initializeBoard(computerBoard);
+    initializeBoard(computerDisplay);
+
+    //display screen board arrays
+    displayPlayerBoard(playerDisplay);
+    displayComputerBoard(computerDisplay);
+
     // Thads stuff, not fully working, so if you want to, you can comment this section out &&&&&&&&&&&&&&&&&&&&&&&&&&
 
     int startPlayer,currentPlayer;
     char placeType='R';
     int playersPlaced=0; 
-    srand(time(NULL)); startPlayer = 1+rand()%2; 
+    srand(time(NULL)); 
+    startPlayer = 1+rand()%2; 
     currentPlayer=startPlayer; 
 
-    currentPlayer = 1;
     while (playersPlaced<2){
         if (currentPlayer==1){
             cout<<"Player #"<<currentPlayer<<endl;
@@ -50,19 +63,20 @@ int main()
                 if (placeType!='R'&&placeType!='M'){
                     cout<<"Error, "<<placeType<<" is not an option.\n";
                 }   
-            }while (placeType!='R'&&placeType!='M');          
+            }while (placeType!='R'&&placeType!='M');  
+
             for (int j=0; j<5;j++){
                 //cout<<"ship length is "<<SHIP_SIZES[j]<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&
                 if (placeType=='M'){
-                    manualShipPlacement(board);
+                    manualShipPlacement(playerBoard);
                 }else{
                     cout<<"potential bug-1"<<endl;  //&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-                    randomShipPlacement(board);
+                    randomShipPlacement(playerBoard);
                 }        
             }   
         }else{
             cout<<"player 2"<<endl;
-            randomShipPlacement(board);
+            randomShipPlacement(playerBoard);
             // call random function for 
         }                                                                      
 
@@ -120,7 +134,7 @@ int main()
         // initializeBoard(board);
         // placeShips(board);
         // displayBoard1(board);    
-        int currentPlayer = 1;
+        //int currentPlayer = 1;
         char rowChar;
         int colNum;
         cout << "Player " <<currentPlayer<< "'s turn\n";
@@ -132,14 +146,14 @@ int main()
             rowChar = toupper(rowChar);
 
             //validate that shot is on the board and is available
-            bool availableShot = checkShotIsAvailable(board, rowChar, colNum);
+            bool availableShot = checkShotIsAvailable(playerBoard, rowChar, colNum);
             while(availableShot == false)
             {
                 cout << "Invalid shot - please try again.\n";
                 cout << "Enter your shot (row number and column separated by a space): ";
                 cin >> rowChar >> colNum;
                 rowChar = toupper(rowChar);
-                availableShot = checkShotIsAvailable(board, rowChar, colNum);
+                availableShot = checkShotIsAvailable(playerBoard, rowChar, colNum);
             }
         }
         else
@@ -150,19 +164,19 @@ int main()
             rowChar = rand()%10 + 'A';
             cout << "Computer takes random shot\n";
             //validate that shot is on the board and is available
-            bool availableShot = checkShotIsAvailable(board, rowChar, colNum);
+            bool availableShot = checkShotIsAvailable(playerBoard, rowChar, colNum);
             while(availableShot == false)
             {
                 cout << "Invalid shot - please try again.\n";
                 cout << "Enter your shot (row number and column separated by a space): ";
                 cin >> rowChar >> colNum;
                 rowChar = toupper(rowChar);
-                availableShot = checkShotIsAvailable(board, rowChar, colNum);
+                availableShot = checkShotIsAvailable(playerBoard, rowChar, colNum);
             } 
         }
 
         //update game board
-        int shipHit = updateBoardIfHit(board, rowChar, colNum);
+        int shipHit = updateBoardIfHit(playerBoard, rowChar, colNum);
 
         //report result of shot
         if(shipHit == -1)

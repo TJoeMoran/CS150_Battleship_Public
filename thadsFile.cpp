@@ -168,7 +168,7 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
             board[row][column-i] = SHIP_SYMBOLS[manualNum];
         }
     }
-    displayBoard(board);
+    displayPlayerBoard(board);
     // if (player ==2||(player==1&&placeType=='R')){
 
     // }
@@ -330,7 +330,7 @@ void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
             board[row][column-i] = SHIP_SYMBOLS[manualNum];
         }
     }
-    displayBoard(board);
+    displayPlayerBoard(board);
     manualNum++;
 }
 

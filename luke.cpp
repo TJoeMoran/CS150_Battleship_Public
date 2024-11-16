@@ -24,6 +24,7 @@ void clear(){cout<<"\033[2J";}
     
 //     return 0;
 //}
+
 /**
  * @brief Prints rules of the game and message that tells players
  *  to press enter to continue - Luke
@@ -63,13 +64,14 @@ void welcomeScreen()
     cout<<"Rules: "<<endl<<"1. This is a two player game, you are Player1 "
     <<endl<<"2. When the game starts, you will either manually or randomly place your ships."
     <<endl<<"3. When it is your turn, put in coordinates you would wish to attack, first row, then column."
-    <<endl<<"4. If your guess hits, you will be given another guess."
+    <<endl<<"4. If your guess hits, the game will report which ship you hit."
     <<endl<<"5. If you miss, the next player gets to guess."
     <<endl<<"6. First player to sink all of the others ships wins."
     <<endl<<endl<<"Press enter to start the game."<<endl<<endl;
     cout<<"\033["<<0<<"m";
     cout<<"\033[?"<<25<<"h";
 }
+
 /**
  * @brief Initializes the game board to all -
  * 
@@ -84,13 +86,16 @@ void initializeBoard(char board[][NUM_COLUMNS])
         }
     }
 }
+
 /**
- * @brief displays the board just for my stuff
+ * @brief displays the player's board
  * 
  * @param board 
  */
-void displayBoard(const char board[][NUM_COLUMNS])
+void displayPlayerBoard(const char board[][NUM_COLUMNS])
 {
+    SetCursor(1,1);
+    cout << "     Player's Board\n";
     cout<<"  1 2 3 4 5 6 7 8 9 10"<<endl; // changed the row and column names so we can use them with other functions -Thad
     for (int i = 0; i<NUM_ROWS; i++)
     {
@@ -102,6 +107,30 @@ void displayBoard(const char board[][NUM_COLUMNS])
         cout<<endl;
     }
 }
+
+/**
+ * @brief displays the board just for my stuff
+ * 
+ * @param board 
+ */
+void displayComputerBoard(const char board[][NUM_COLUMNS])
+{
+    SetCursor(45, 1);
+    cout << "     Computer's Board\n";
+    SetCursor(45, 2);
+    cout<<"  1 2 3 4 5 6 7 8 9 10"<<endl; // changed the row and column names so we can use them with other functions -Thad
+    for (int i = 0; i<NUM_ROWS; i++)
+    {
+        SetCursor(45, 3+i);
+        cout<<(static_cast<char>('A'+i))<<" ";
+        for (int j = 0; j<NUM_COLUMNS; j++)
+        {
+            cout<<board[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+}
+
 void SetCursor(int x, int y)
 {
     cout<< "\033["<<y<<";"<<x<<"H";
