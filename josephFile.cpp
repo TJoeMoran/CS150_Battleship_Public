@@ -17,21 +17,21 @@
  */
 bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col)
 {
-    int rowIndex = row - 'a';
+    int rowIndex = row - 'A';
 cout << "Row Index = " <<rowIndex<<endl;
     //check that row and column are in proper range
     if(rowIndex >= 0 && rowIndex <= 9 && col >= 1 && col <= 10)
     {
         //check that move is available
-        if(boardArray[rowIndex][col-1] == 'X' || boardArray[rowIndex][col-1] == 'M')
+        if(boardArray[rowIndex][col-1] != 'X' && boardArray[rowIndex][col-1] != 'M')
         {
-            return false;
+            return true;
         }
     }
-    return true;
+    return false;
 }
 
-int updateBoard(char boardArray[][NUM_COLUMNS], char row, int col)
+int updateBoardIfHit(char boardArray[][NUM_COLUMNS], char row, int col)
 {
     int rowIndex = row - 'A';
     //check for hit
@@ -39,37 +39,12 @@ int updateBoard(char boardArray[][NUM_COLUMNS], char row, int col)
     {
         if(boardArray[rowIndex][col-1] == SHIP_SYMBOLS[i])
         {
-            boardArray[rowIndex][col-1] == 'X';
+            boardArray[rowIndex][col-1] = 'X';
             return i;
         }
     }
-    boardArray[rowIndex][col-1] == 'M';
+    boardArray[rowIndex][col-1] = 'M';
     return -1;
-    // if(boardArray[rowIndex][col-1] == 'C')
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 0;
-    // }
-    // else if(boardArray[rowIndex][col-1] == 'B')
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 1;
-    // }
-    // else if(boardArray[rowIndex][col-1] == 'R')
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 2;
-    // }
-    // else if(boardArray[rowIndex][col-1] == 'S')
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 3;
-    // }
-    // else
-    // {
-    //     boardArray[rowIndex][col-1] == 'X';
-    //     return 4;
-    // }
 }
 
 bool updateShipSize(int shipSizeArray[], int num)
@@ -109,10 +84,40 @@ bool updateShipSize(int shipSizeArray[], int num)
 //             direction = 'r';
 //         }
 //         //place each ship
-//         for(int j = 0; j < SHIP_SIZES[i]; j++)
+//         if(direction == 'u')
 //         {
-//             boardArray[startRow][startCol] = SHIP_SYMBOLS[i];
+//             for(int j = 0; j < SHIP_SIZES[i]; j++)
+//             {
+//                 if(boardArray[startRow-j][startCol] == '*')
+//                 {
+//                     boardArray[startRow-j][startCol] = SHIP_SYMBOLS[i];
+//                 }
+                
+//             }
+
 //         }
+//         else if(direction == 'd')
+//         {
+//             for(int j = 0; j < SHIP_SIZES[i]; j++)
+//             {
+//                 boardArray[startRow+j][startCol] = SHIP_SYMBOLS[i];
+//             }
+//         }
+//         else if(direction == 'l')
+//         {
+//             for(int j = 0; j < SHIP_SIZES[i]; j++)
+//             {
+//                 boardArray[startRow][startCol-j] = SHIP_SYMBOLS[i];
+//             }
+//         }
+//         else
+//         {
+//             for(int j = 0; j < SHIP_SIZES[i]; j++)
+//             {
+//                 boardArray[startRow][startCol+j] = SHIP_SYMBOLS[i];
+//             }
+//         }
+
 //     }
 // }
 

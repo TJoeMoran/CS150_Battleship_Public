@@ -13,6 +13,7 @@
 #define BATTLESHIP_H
 
 #include <iostream>
+#include <fstream>
 #include <cstdlib>
 #include <iomanip>
 #include <vector>
@@ -33,14 +34,15 @@ const int SHIP_SIZES[] = {5, 4, 3, 3, 2};
 
 //Thad's functions
 void shipChoice();
-void shipPlacement(int player,char board[NUM_COLUMNS][NUM_ROWS],char placeType);
+void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]);
+void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]);
 void superSimpleGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
 void updateGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
 void slow(int speed);
 
 //Joseph's functions
 bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col);
-int updateBoard(char boardArray[][NUM_COLUMNS], char row, int col);
+int updateBoardIfHit(char boardArray[][NUM_COLUMNS], char row, int col);
 bool updateShipSize(int shipSizeArray[], int num);
 // void placeShips(char boardArray[NUM_ROWS][NUM_COLUMNS]);
 // void initializeBoard(char boardArray[NUM_ROWS][NUM_COLUMNS]);
@@ -49,12 +51,14 @@ bool updateShipSize(int shipSizeArray[], int num);
 //Luke's functions
 void welcomeScreen();
 void initializeBoard(char board[][NUM_COLUMNS]);
-void displayBoard(const char board[][NUM_COLUMNS]);
+void displayPlayerBoard(const char board[][NUM_COLUMNS]);
+void displayComputerBoard(const char board[][NUM_COLUMNS]);
+void SetCursor(int x, int y);
 
 //Kaelin's functions
 bool isWinner(char board[NUM_COLUMNS][NUM_ROWS]);
-void outputCurrentMove();
-void outputStats();
+void outputCurrentMove(ofstream* outputFile);
+void outputStats(ofstream* outputFile);
 bool destroyedShip(int remainingShipLength);
 
 #endif
