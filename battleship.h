@@ -43,6 +43,7 @@ void slow(int speed);
 
 //Joseph's functions
 void refreshBoards(char playerArray[][NUM_COLUMNS], char computerArray[][NUM_COLUMNS]);
+void chooseDisplayColor(char d);
 bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col);
 int updateBoardIfHit(char boardArray[][NUM_COLUMNS], char row, int col);
 bool updateShipSize(int shipSizeArray[], int num);

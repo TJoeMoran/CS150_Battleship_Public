@@ -216,14 +216,17 @@ void displayPlayerBoard(const char board[][NUM_COLUMNS])
 {
     SetCursor(1,1);
     cout << "     Player's Board\n";
-    cout<<"  1 2 3 4 5 6 7 8 9 10"<<endl; // changed the row and column names so we can use them with other functions -Thad
+    cout<<"   1 2 3 4 5 6 7 8 9 10"<<endl; // changed the row and column names so we can use them with other functions -Thad
     for (int i = 0; i<NUM_ROWS; i++)
     {
-        cout<<(static_cast<char>('A'+i))<<" ";
+        cout<<(static_cast<char>('A'+i))<<"| ";
         for (int j = 0; j<NUM_COLUMNS; j++)
         {
-            cout<<board[i][j]<<" ";
+            char displayChar = board[i][j];
+            chooseDisplayColor(displayChar);
+            cout<<displayChar<<" ";
         }
+        cout << "\033[0m";
         cout<<endl;
     }
 }
@@ -238,25 +241,28 @@ void displayComputerBoard(const char board[][NUM_COLUMNS])
     SetCursor(45, 1); //sets board position to the right of player board - Joseph
     cout << "     Computer's Board\n";
     SetCursor(45, 2); //sets board position
-    cout<<"  1 2 3 4 5 6 7 8 9 10"<<endl; // changed the row and column names so we can use them with other functions -Thad
+    cout<<"   1 2 3 4 5 6 7 8 9 10"<<endl; // changed the row and column names so we can use them with other functions -Thad
     for (int i = 0; i<NUM_ROWS; i++)
     {
         SetCursor(45, 3+i); //sets board position
-        cout<<(static_cast<char>('A'+i))<<" ";
+        cout<<(static_cast<char>('A'+i))<<"| ";
         for (int j = 0; j<NUM_COLUMNS; j++)
         {
             //if element shows the placement of a computer's ship, display a dash in its place to hide the ships from the player - Joseph
             if(board[i][j] == 'C' || board[i][j] == 'B' || board[i][j] == 'R' || board[i][j] == 'S' || board[i][j] == 'D')
             {
+                cout << "\033[38;5;"<<27<<"m";  //display dashes as blue
                 cout << "- ";
             }
             //otherwise, element can be displayed as normal - Joseph
             else
             {
-                cout<<board[i][j]<<" ";
+                char displayChar = board[i][j];
+                chooseDisplayColor(displayChar);
+                cout<<displayChar<<" ";
             }
-            //cout << board[i][j] << " ";
         }
+        cout << "\033[0m";
         cout<<endl;
     }
 }

@@ -6,10 +6,42 @@
  */
 #include "battleship.h"
 
+/**
+ * @brief redisplays the boards after an update
+ * 
+ * @param playerArray    player's board
+ * @param computerArray  computer's board
+ */
 void refreshBoards(char playerArray[][NUM_COLUMNS], char computerArray[][NUM_COLUMNS])
 {
     displayPlayerBoard(playerArray);
     displayComputerBoard(computerArray);
+}
+
+/**
+ * @brief determines the color in which each board element is displayed
+ * 
+ * @param d  type of element to be displayed
+ */
+void chooseDisplayColor(char d)
+{
+    //select color for display
+    if(d == '-')
+    {
+        cout << "\033[38;5;"<<27<<"m";  //display dashes as blue
+    }
+    else if(d == 'M')
+    {
+        cout << "\033[38;5;"<<227<<"m"; //display misses as yellow
+    }
+    else if(d == 'X')
+    {
+        cout << "\033[38;5;"<<9<<"m";   //display hits as red
+    }
+    else
+    {
+        cout << "\033[38;5;"<<247<<"m"; //display ships as gray
+    }
 }
 
 /**
