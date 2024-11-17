@@ -35,16 +35,15 @@ int main()
     initializeBoard(computerBoard);
 
     //display screen board arrays
-    displayPlayerBoard(playerBoard);
-    displayComputerBoard(computerBoard);
+    refreshBoards(playerBoard, computerBoard);
 
     // Thads stuff, not fully working, so if you want to, you can comment this section out &&&&&&&&&&&&&&&&&&&&&&&&&&
 
-    int startPlayer,currentPlayer;
+    //int startPlayer, currentPlayer;
     char placeType='R';
-    int playersPlaced=0; 
+    // int playersPlaced=0; 
     srand(time(NULL)); 
-    startPlayer = 1+rand()%2; 
+    //startPlayer = 1+rand()%2; 
     //currentPlayer=startPlayer; 
 
     cout<<"Player #1 - place ships\n";
@@ -71,23 +70,20 @@ int main()
         {
             manualShipPlacement(playerBoard);
             //update boards after each ship placement
-            displayPlayerBoard(playerBoard);
-            displayComputerBoard(computerBoard);
+            refreshBoards(playerBoard, computerBoard);
         }
     }
     else
     {
         randomShipPlacement(playerBoard);
         //update boards after random placement
-        displayPlayerBoard(playerBoard);
-        displayComputerBoard(computerBoard);
+        refreshBoards(playerBoard, computerBoard);
     }
     
     //place ships for player #2
     randomShipPlacement(computerBoard);
     //update board after player 2 ship placement
-    displayPlayerBoard(playerBoard);
-    displayComputerBoard(computerBoard);
+    refreshBoards(playerBoard, computerBoard);
 
     //alternate players
     // if(currentPlayer==1)
@@ -131,64 +127,86 @@ int main()
     // initializeBoard(board);
     // displayBoard1(board);
 
-
+    int currentPlayer = 1+rand()%2;
+    cout << "Player " <<currentPlayer<< " starts first!\n";
     while(true)
     {
-        // initializeBoard(board);
-        // placeShips(board);
-        // displayBoard1(board);    
-        //int currentPlayer = 1;
         char rowChar;
         int colNum;
-        cout << "Player " <<currentPlayer<< "'s turn\n";
+        cout << "Player " <<currentPlayer<< "'s turn to shoot\n";
         if(currentPlayer == 1)
         {
             //get shot from player
-            cout << "Enter your shot (row number and column separated by a space): ";
+            cout << "Enter your shot as a row and column separated by a space (example \"b 4\"): ";
             cin >> rowChar >> colNum;
             rowChar = toupper(rowChar);
 
             //validate that shot is on the board and is available
-            bool availableShot = checkShotIsAvailable(playerBoard, rowChar, colNum);
+            bool availableShot = checkShotIsAvailable(computerBoard, rowChar, colNum);
             while(availableShot == false)
             {
                 cout << "Invalid shot - please try again.\n";
                 cout << "Enter your shot (row number and column separated by a space): ";
                 cin >> rowChar >> colNum;
                 rowChar = toupper(rowChar);
-                availableShot = checkShotIsAvailable(playerBoard, rowChar, colNum);
+                availableShot = checkShotIsAvailable(computerBoard, rowChar, colNum);
             }
+
+            //update game board
+            int shipHit = updateBoardIfHit(computerBoard, rowChar, colNum);
+            refreshBoards(playerBoard, computerBoard);
+
+            //report result of shot
+            if(shipHit == -1)
+            {
+                cout << "Sorry, you missed. Better luck next time!\n";
+            }
+            else
+            {
+                cout << "Great shot! You hit the " <<SHIP_NAMES[shipHit]<<"!\n";
+            }
+
+
         }
         else
         {
             //Player 2 (computer) generates a random shot by calling function
             //need to write function to generate random shot
-            colNum = 1+rand()%10;
-            rowChar = rand()%10 + 'A';
-            cout << "Computer takes random shot\n";
-            //validate that shot is on the board and is available
-            bool availableShot = checkShotIsAvailable(playerBoard, rowChar, colNum);
-            while(availableShot == false)
+            while(true)
             {
-                cout << "Invalid shot - please try again.\n";
-                cout << "Enter your shot (row number and column separated by a space): ";
-                cin >> rowChar >> colNum;
-                rowChar = toupper(rowChar);
-                availableShot = checkShotIsAvailable(playerBoard, rowChar, colNum);
-            } 
-        }
+                colNum = 1+rand()%10;
+                rowChar = rand()%10 + 'A';
+                //validate that shot is on the board and is available
+                bool availableShot = checkShotIsAvailable(playerBoard, rowChar, colNum);
+                if(availableShot == true)
+                {
+                    break;
+                }
+            }
+            //display shot
+            cout << "Player " <<currentPlayer<< "'s shot is (" <<rowChar<< " " <<colNum<< ")\n";
 
-        //update game board
-        int shipHit = updateBoardIfHit(playerBoard, rowChar, colNum);
+            //update game board
+            int shipHit = updateBoardIfHit(playerBoard, rowChar, colNum);
+            refreshBoards(playerBoard, computerBoard);
 
-        //report result of shot
-        if(shipHit == -1)
-        {
-            cout << "You missed.\n";
-        }
-        else
-        {
-            cout << "You hit the " <<SHIP_NAMES[shipHit]<<"!\n";
+            //report result of shot
+            if(shipHit == -1)
+            {
+                cout << "Player " <<currentPlayer<< " missed!\n";
+            }
+            else
+            {
+                cout << "Player " <<currentPlayer<< " just hit your " <<SHIP_NAMES[shipHit]<<"!\n";
+            }
+
+            cout << "Press enter to continue to your turn: ";
+            while (enter !='\n')
+            {
+                cin.get(enter);
+            }
+            system("clear");
+            refreshBoards(playerBoard, computerBoard);
         }
 
         int shipStatus[] = {};
@@ -198,22 +216,28 @@ int main()
         }
 
         //update ship size if ship was hit
-        bool shipSunk;
-        if(shipHit == -1)
-        {
-            break;
-        }
-        else
-        {
-            shipSunk = updateShipSize(shipStatus, shipHit);
-        }
+        // bool shipSunk;
+        // if(shipHit == -1)
+        // {
+        //     break;
+        // }
+        // else
+        // {
+        //     shipSunk = updateShipSize(shipStatus, shipHit);
+        // }
 
-        //check if ship was sunk
-        if(shipSunk == true)
+        // //check if ship was sunk
+        // if(shipSunk == true)
+        // {
+        //     cout << "You sunk the " <<SHIP_NAMES[shipHit]<< "!\n";
+        // }
+
+        currentPlayer++;
+        if(currentPlayer > NUM_PLAYERS)
         {
-            cout << "You sunk the " <<SHIP_NAMES[shipHit]<< "!\n";
+            currentPlayer = currentPlayer%2;
         }
     }
-    
+
     return 0;
 }

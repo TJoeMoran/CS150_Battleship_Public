@@ -6,6 +6,12 @@
  */
 #include "battleship.h"
 
+void refreshBoards(char playerArray[][NUM_COLUMNS], char computerArray[][NUM_COLUMNS])
+{
+    displayPlayerBoard(playerArray);
+    displayComputerBoard(computerArray);
+}
+
 /**
  * @brief This function accepts the row and column entered by the user
  *        and checks to see if the shot is allowable.
@@ -18,7 +24,6 @@
 bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col)
 {
     int rowIndex = row - 'A';
-cout << "Row Index = " <<rowIndex<<endl;
     //check that row and column are in proper range
     if(rowIndex >= 0 && rowIndex <= 9 && col >= 1 && col <= 10)
     {
@@ -40,6 +45,7 @@ int updateBoardIfHit(char boardArray[][NUM_COLUMNS], char row, int col)
         if(boardArray[rowIndex][col-1] == SHIP_SYMBOLS[i])
         {
             boardArray[rowIndex][col-1] = 'X';
+
             return i;
         }
     }

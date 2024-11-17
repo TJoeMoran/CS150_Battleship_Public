@@ -174,7 +174,7 @@ void welcomeScreen()
     SetCursor(44, 17);
     cout<<"---------- Welcome to Battleship! ----------"<<endl<<endl;
     cout<<"\033[38;5;"<<215<<"m";
-    cout<<"Rules: "<<endl<<"1. This is a two player game, you are Player1 "
+    cout<<"Rules: "<<endl<<"1. This is a two player game. You are Player 1 and the computer is Player 2."
     <<endl<<"2. When the game starts, you will either manually or randomly place your ships."
     <<endl<<"3. When it is your turn, put in coordinates you would wish to attack, first row, then column."
     <<endl<<"4. If your guess hits, the game will report which ship you hit."

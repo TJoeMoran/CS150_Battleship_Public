@@ -42,12 +42,10 @@ void updateGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
 void slow(int speed);
 
 //Joseph's functions
+void refreshBoards(char playerArray[][NUM_COLUMNS], char computerArray[][NUM_COLUMNS]);
 bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col);
 int updateBoardIfHit(char boardArray[][NUM_COLUMNS], char row, int col);
 bool updateShipSize(int shipSizeArray[], int num);
-// void placeShips(char boardArray[NUM_ROWS][NUM_COLUMNS]);
-// void initializeBoard(char boardArray[NUM_ROWS][NUM_COLUMNS]);
-// void displayBoard1(char boardArray[NUM_ROWS][NUM_COLUMNS]);
 
 //Luke's functions
 void welcomeScreen();
