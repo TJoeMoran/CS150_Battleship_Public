@@ -77,20 +77,16 @@ int main()
     }
     else
     {
-        for(int j = 0; j < 5; j++)
-        {
-            randomShipPlacement(playerBoard);
-        }
+        randomShipPlacement(playerBoard);
+        //update boards after random placement
+        displayPlayerBoard(playerBoard);
+        displayComputerBoard(computerBoard);
     }
-    //update board after random placement
-    displayPlayerBoard(playerBoard);
     
     //place ships for player #2
-    for(int j = 0; j < 5; j++)
-    {
-        randomShipPlacement(computerBoard);
-    }
+    randomShipPlacement(computerBoard);
     //update board after player 2 ship placement
+    displayPlayerBoard(playerBoard);
     displayComputerBoard(computerBoard);
 
     //alternate players

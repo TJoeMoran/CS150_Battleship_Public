@@ -13,17 +13,17 @@
 #include "battleship.h"
 void SetCursor(int x, int y);
 void clear(){cout<<"\033[2J";}
-int main()
-{
-    char board[NUM_COLUMNS][NUM_ROWS];
-    welcomeScreen();
-    cin.get();
-    initializeBoard(board);
-    displayPlayerBoard(board);
+// int main()
+// {
+//     char board[NUM_COLUMNS][NUM_ROWS];
+//     welcomeScreen();
+//     cin.get();
+//     initializeBoard(board);
+//     displayPlayerBoard(board);
 
 
-    return 0;
-}
+//     return 0;
+// }
 
 /**
  * @brief Prints rules of the game and message that tells players
@@ -91,7 +91,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(100000); // changed from 250000 to 50000 for testing -Thad
+        usleep(75000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -107,7 +107,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(100000); // changed from 250000 to 50000 for testing -Thad
+        usleep(75000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -123,7 +123,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(100000); // changed from 250000 to 50000 for testing -Thad
+        usleep(75000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -139,7 +139,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(100000); // changed from 250000 to 50000 for testing -Thad
+        usleep(75000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -153,7 +153,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(100000); // changed from 250000 to 50000 for testing -Thad
+        usleep(75000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -165,7 +165,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(100000); // changed from 250000 to 50000 for testing -Thad
+        usleep(75000); // changed from 250000 to 50000 for testing -Thad
     }
 
     
@@ -214,7 +214,7 @@ void initializeBoard(char board[][NUM_COLUMNS])
  */
 void displayPlayerBoard(const char board[][NUM_COLUMNS])
 {
-    // SetCursor(1,1);
+    SetCursor(1,1);
     cout << "     Player's Board\n";
     cout<<"  1 2 3 4 5 6 7 8 9 10"<<endl; // changed the row and column names so we can use them with other functions -Thad
     for (int i = 0; i<NUM_ROWS; i++)
@@ -245,17 +245,17 @@ void displayComputerBoard(const char board[][NUM_COLUMNS])
         cout<<(static_cast<char>('A'+i))<<" ";
         for (int j = 0; j<NUM_COLUMNS; j++)
         {
-            // //if element shows the placement of a computer's ship, display a dash in its place to hide the ships from the player - Joseph
-            // if(board[i][j] == 'C' || board[i][j] == 'B' || board[i][j] == 'R' || board[i][j] == 'S' || board[i][j] == 'D')
-            // {
-            //     cout << "- ";
-            // }
-            // //otherwise, element can be displayed as normal - Joseph
-            // else
-            // {
-            //     cout<<board[i][j]<<" ";
-            // }
-            cout << board[i][j] << " ";
+            //if element shows the placement of a computer's ship, display a dash in its place to hide the ships from the player - Joseph
+            if(board[i][j] == 'C' || board[i][j] == 'B' || board[i][j] == 'R' || board[i][j] == 'S' || board[i][j] == 'D')
+            {
+                cout << "- ";
+            }
+            //otherwise, element can be displayed as normal - Joseph
+            else
+            {
+                cout<<board[i][j]<<" ";
+            }
+            //cout << board[i][j] << " ";
         }
         cout<<endl;
     }
