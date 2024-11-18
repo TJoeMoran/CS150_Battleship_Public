@@ -90,10 +90,6 @@ void outputCurrentMove(ofstream *outputFile)
         *outputFile<<" miss\n";
     }
     
-    
-
-
-
     // outputFile.close();
 }
 void outputStats(ofstream *outputFile)
