@@ -9,25 +9,25 @@ bool isWinner(char board[NUM_COLUMNS][NUM_ROWS])
     {  
         for (int j=0; j<NUM_ROWS; j++)
         {
-            if (board[i][j] == 'C') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'C') // represents an undestroyed space with a Carrier position
             {
-                return false; // false if there is an active ship space
+                return false; // false if there is an active Carrier space
             }
-            if (board[i][j] == 'B') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'B') // represents an undestroyed space with a Battleship position
             {
-                return false; // false if there is an active ship space
+                return false; // false if there is an active Battleship space
             }
-            if (board[i][j] == 'R') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'R') // represents an undestroyed space with a Cruiser position
             {
-                return false; // false if there is an active ship space
+                return false; // false if there is an active Cruiser space
             }
-            if (board[i][j] == 'S') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'S') // represents an undestroyed space with a Submarine position
             {
-                return false; // false if there is an active ship space
+                return false; // false if there is an active Submarine space
             }
-            if (board[i][j] == 'D') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'D') // represents an undestroyed space with a Destoyer position
             {
-                return false; // false if there is an active ship space
+                return false; // false if there is an active Destroyer ship space
             }
         }
     }
@@ -51,76 +51,59 @@ bool destroyedShip(int remainingShipLength)
 }
 
 
-void outputCurrentMove(ofstream *outputFile)
+void outputCurrentMove(ofstream *outputFile, int currentPlayer, char row, int col, int shipHit, bool shipSunk)
 {
-    int currentPlayer=1;
-    int row = 1;
-    int col = 1;
+    // int currentPlayer=1;
+    // int row = 1;
+    // int col = 1;
 
-    int numberOfHits = 10;
-    int numberOfMisses = 10;
-    int totalShots = numberOfHits+numberOfMisses;
+    // int shipHit=-1;
+    // bool shipSunk=true;
 
+    // string ship = "sub";
 
-    int numberOfHits2 =30;
-    int numberOfMisses2 = 50;
-    int totalShots2 = numberOfHits2+numberOfMisses2;
-
-    int shipHit=-1;
-    bool shipSunk=true;
-    bool winner=true;
-
-    string ship = "sub";
-
-    // ofstream outputFile;
-    // outputFile.open("battleship.log");
     *outputFile<<"Player"<<currentPlayer<<": "<<row<<","<<col;
     if (shipHit==-1)
     {
-        *outputFile<<" hit";
-        if (shipSunk==true)
-        {
-            *outputFile<<" Sunk "<<ship<<endl;
-        }
+        *outputFile<<" miss\n";
     }
     else
     {
-        *outputFile<<" miss\n";
+        *outputFile<<" hit\n";
+        if (shipSunk==true)
+        {
+            *outputFile<<" Sunk "<<SHIP_NAMES[shipHit]<<endl;
+        }
     }
     
     // outputFile.close();
 }
-void outputStats(ofstream *outputFile)
+void outputStats(ofstream *outputFile, int currentPlayer, int rowChar, int colNum, int shipHit, bool shipSunk, bool computerWins)
 {
-    int currentPlayer=1;
-    int row = 1;
-    int col = 1;
+    // int currentPlayer=1;
 
-    int numberOfHits = 10;
-    int numberOfMisses = 10;
-    int totalShots = numberOfHits+numberOfMisses;
-
+    int numberOfHits1 = 10;
+    int numberOfMisses1 = 111;
+    int totalShots1 = numberOfHits1+numberOfMisses1;
 
     int numberOfHits2 =30;
     int numberOfMisses2 = 50;
     int totalShots2 = numberOfHits2+numberOfMisses2;
 
-    int shipHit=-1;
-    bool shipSunk=true;
-    bool winner=true;
+    // bool winner=true;
     // ofstream outputFile;
     // outputFile.open("battleship.log");
-        if(winner==true)//bool isWinner 
-        {
+        // if(winner==true)//bool isWinner 
+        // {
             *outputFile<<fixed<<setprecision(0);
             *outputFile<<"Player"<<currentPlayer<<" wins!\n";
 
             *outputFile<<"*** Player1 Stats ***\n";
-            *outputFile<<"Number of Hits   :   "<<numberOfHits<<endl;
-            *outputFile<<"Number of Misses :   "<<numberOfMisses<<endl;
-            *outputFile<<"Total Shots      :   "<<totalShots<<endl;
+            *outputFile<<"Number of Hits   :   "<<numberOfHits1<<endl;
+            *outputFile<<"Number of Misses :   "<<numberOfMisses1<<endl;
+            *outputFile<<"Total Shots      :   "<<totalShots1<<endl;
             *outputFile<<fixed<<setprecision(3);
-            *outputFile<<"Hit/Miss Ratio   :   "<<float(numberOfHits)/totalShots<<"%"<<endl;
+            *outputFile<<"Hit/Miss Ratio   :   "<<float(numberOfHits1)/totalShots1<<"%"<<endl;
 
             *outputFile<<endl;
             *outputFile<<fixed<<setprecision(0);
@@ -130,6 +113,6 @@ void outputStats(ofstream *outputFile)
             *outputFile<<"Total Shots      :   "<<totalShots2<<endl;
             *outputFile<<fixed<<setprecision(3);
             *outputFile<<"Hit/Miss Ratio   :   "<<float(numberOfHits2)/totalShots2<<"%"<<endl;
-        }
+        // }
 
 }
