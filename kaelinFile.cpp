@@ -9,27 +9,26 @@ bool isWinner(char board[NUM_COLUMNS][NUM_ROWS])
     {  
         for (int j=0; j<NUM_ROWS; j++)
         {
-            if (board[i][j] == 'c') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'C') // represents an undestroyed space with a ship position
             {
                 return false; // false if there is an active ship space
             }
-            if (board[i][j] == 'b') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'B') // represents an undestroyed space with a ship position
             {
                 return false; // false if there is an active ship space
             }
-            if (board[i][j] == 'r') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'R') // represents an undestroyed space with a ship position
             {
                 return false; // false if there is an active ship space
             }
-            if (board[i][j] == 's') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'S') // represents an undestroyed space with a ship position
             {
                 return false; // false if there is an active ship space
             }
-            if (board[i][j] == 'd') // represents an undestroyed space with a ship position
+            if (board[i][j] == 'D') // represents an undestroyed space with a ship position
             {
                 return false; // false if there is an active ship space
             }
-
         }
     }
     return true; // true if there are no active ship spaces

@@ -222,13 +222,14 @@ void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
     //static int manualNum=0; //caused issue when function was called for both players - converted to for loop - Joseph
     int column=0, row=0;    
     char directionChoice=' ';
-    size_t randomDirection=0;
+    size_t randomDirection;
     char up=' ',down=' ',right=' ',left=' ';
     int count=0;    
     vector<char>direction; // vector that can be modified to hold the different directions. seemed like a good way to hold the data. used for random functionality    
     
     for(int j = 0; j < NUM_SHIPS; j++)
     {
+        randomDirection = 0;
         int shipLength=SHIP_SIZES[j];
         while(true) 
         {
