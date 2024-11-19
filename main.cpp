@@ -280,7 +280,7 @@ int main()
         if(computerWins == true)
         {
             cout << "Player " <<currentPlayer<< " has sunk all enemy ships!\n";
-            cout << "You lost to the computer!\n";
+            cout << "You lost to the computer!\n"; 
             break;
         }
 
