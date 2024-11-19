@@ -57,14 +57,14 @@ void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int
     // int row = 1;
     // int col = 1;
 
-    int numberOfPlayerHits = 10;
-    int numberOfPlayerMisses = 10;
-    int totalPlayerShots = numberOfPlayerHits+numberOfPlayerMisses;
+    // int numberOfPlayerHits = 10;
+    // int numberOfPlayerMisses = 10;
+    // int totalPlayerShots = numberOfPlayerHits+numberOfPlayerMisses;
 
 
-    int numberOfComputerHits =30;
-    int numberOfComputerMisses = 50;
-    int totalComputerShots = numberOfComputerHits+numberOfComputerMisses;
+    // int numberOfComputerHits =30;
+    // int numberOfComputerMisses = 50;
+    // int totalComputerShots = numberOfComputerHits+numberOfComputerMisses;
 
     // int shipHit=-1;
     // bool shipSunk=true;
@@ -90,41 +90,78 @@ void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int
     outputFile<<endl;
 }
 
-void outputStats(ofstream *outputFile)
+void outputStats(ofstream &outputFile, char player[NUM_ROWS][NUM_COLUMNS], char computer[NUM_ROWS][NUM_COLUMNS])
 {
-    // int currentPlayer=1;
+    //hit and miss counter variables
+    int numberOfPlayerHits = 0;
+    int numberOfPlayerMisses = 0;
+    int numberOfComputerHits = 0;
+    int numberOfComputerMisses = 0;
 
-    int numberOfHits1 = 10;
-    int numberOfMisses1 = 111;
-    int totalShots1 = numberOfHits1+numberOfMisses1;
+    //check every element for both boards
+    for(int i = 0; i < NUM_ROWS; i++)
+    {
+        for(int j = 0; j < NUM_COLUMNS; j++)
+        {
+            //count player hits
+            if(computer[i][j] == 'X')
+            {
+                numberOfPlayerHits++;
+            }
+            //count player misses
+            if(computer[i][j] == 'M')
+            {
+                numberOfPlayerMisses++;
+            }
+            //count computer hits
+            if(player[i][j] == 'X')
+            {
+                numberOfComputerHits++;
+            }
+            //count computer misses
+            if(player[i][j] == 'M')
+            {
+                numberOfComputerMisses++;
+            }
+        }
+    }
 
-    int numberOfHits2 =30;
-    int numberOfMisses2 = 50;
-    int totalShots2 = numberOfHits2+numberOfMisses2;
+    int totalPlayerShots = numberOfPlayerHits+numberOfPlayerMisses;
+    int totalComputerShots = numberOfComputerHits+numberOfComputerMisses;
 
-    // bool winner=true;
-    // ofstream outputFile;
-    // outputFile.open("battleship.log");
-        // if(winner==true)//bool isWinner 
-        // {
-            *outputFile<<fixed<<setprecision(0);
-            //*outputFile<<"Player"<<currentPlayer<<" wins!\n";
+    //write stats to file
+    outputFile<<fixed<<setprecision(0);
+    outputFile<<"*** Player1 Stats ***\n";
+    outputFile<<"Number of Hits   :   "<<numberOfPlayerHits<<endl;
+    outputFile<<"Number of Misses :   "<<numberOfPlayerMisses<<endl;
+    outputFile<<"Total Shots      :   "<<totalPlayerShots<<endl;
+    outputFile<<fixed<<setprecision(3);
+    outputFile<<"Hit/Miss Ratio   :   "<<float(numberOfPlayerHits)/totalPlayerShots<<"%"<<endl;
 
-            *outputFile<<"*** Player1 Stats ***\n";
-            *outputFile<<"Number of Hits   :   "<<numberOfHits1<<endl;
-            *outputFile<<"Number of Misses :   "<<numberOfMisses1<<endl;
-            *outputFile<<"Total Shots      :   "<<totalShots1<<endl;
-            *outputFile<<fixed<<setprecision(3);
-            *outputFile<<"Hit/Miss Ratio   :   "<<float(numberOfHits1)/totalShots1<<"%"<<endl;
+    outputFile<<endl;
+    outputFile<<fixed<<setprecision(0);
+    outputFile<<"*** Player2 Stats ***\n";
+    outputFile<<"Number of Hits   :   "<<numberOfComputerHits<<endl;
+    outputFile<<"Number of Misses :   "<<numberOfComputerMisses<<endl;
+    outputFile<<"Total Shots      :   "<<totalComputerShots<<endl;
+    outputFile<<fixed<<setprecision(3);
+    outputFile<<"Hit/Miss Ratio   :   "<<float(numberOfComputerHits)/totalComputerShots<<"%"<<endl;
 
-            *outputFile<<endl;
-            *outputFile<<fixed<<setprecision(0);
-            *outputFile<<"*** Player2 Stats ***\n";
-            *outputFile<<"Number of Hits   :   "<<numberOfHits2<<endl;
-            *outputFile<<"Number of Misses :   "<<numberOfMisses2<<endl;
-            *outputFile<<"Total Shots      :   "<<totalShots2<<endl;
-            *outputFile<<fixed<<setprecision(3);
-            *outputFile<<"Hit/Miss Ratio   :   "<<float(numberOfHits2)/totalShots2<<"%"<<endl;
-        // }
+    //print stats
+    cout<<fixed<<setprecision(0);
+    cout<<"*** Player1 Stats ***\n";
+    cout<<"Number of Hits   :   "<<numberOfPlayerHits<<endl;
+    cout<<"Number of Misses :   "<<numberOfPlayerMisses<<endl;
+    cout<<"Total Shots      :   "<<totalPlayerShots<<endl;
+    cout<<fixed<<setprecision(3);
+    cout<<"Hit/Miss Ratio   :   "<<float(numberOfPlayerHits)/totalPlayerShots<<"%"<<endl;
 
+    cout<<endl;
+    cout<<fixed<<setprecision(0);
+    cout<<"*** Player2 Stats ***\n";
+    cout<<"Number of Hits   :   "<<numberOfComputerHits<<endl;
+    cout<<"Number of Misses :   "<<numberOfComputerMisses<<endl;
+    cout<<"Total Shots      :   "<<totalComputerShots<<endl;
+    cout<<fixed<<setprecision(3);
+    cout<<"Hit/Miss Ratio   :   "<<float(numberOfComputerHits)/totalComputerShots<<"%"<<endl;
 }

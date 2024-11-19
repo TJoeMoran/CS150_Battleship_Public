@@ -58,7 +58,7 @@ void SetCursor(int x, int y);
 //Kaelin's functions
 bool isWinner(char board[NUM_COLUMNS][NUM_ROWS]);
 void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int shipHit, bool shipSunk);
-void outputStats(ofstream* outputFile);
+void outputStats(ofstream &outputFile, char player[NUM_ROWS][NUM_COLUMNS], char computer[NUM_ROWS][NUM_COLUMNS]);
 bool destroyedShip(int remainingShipLength);
 
 #endif

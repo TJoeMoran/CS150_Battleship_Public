@@ -296,9 +296,10 @@ int main()
         ///////////////////////////////////////////////////////////////////////////////////////////////
 
     }
+    cout<<endl;
 
     //display game stats
-    outputStats(&outputFile);
+    outputStats(outputFile, playerBoard, computerBoard);
     outputFile.close();
 
     cout << "Great game! Come back to play Battleship again sometime!\n";
