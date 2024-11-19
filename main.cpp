@@ -154,7 +154,7 @@ int main()
         }
 
         //output move to battleship.log
-        outputCurrentMove(outputFile, startPlayer, rowChar, colNum, shipHit, shipSunk, computerWins);
+        outputCurrentMove(outputFile, startPlayer, rowChar, colNum, shipHit, shipSunk);
 
         //update game board and clear game comments
         cout << "Press enter to update boards and continue to your turn: ";
@@ -223,7 +223,7 @@ int main()
         }
 
         //output move to battleship.log
-        outputCurrentMove(outputFile, currentPlayer, rowChar, colNum, shipHit, shipSunk, playerWins);
+        outputCurrentMove(outputFile, currentPlayer, rowChar, colNum, shipHit, shipSunk);
 
         //update game board and clear game comments
         cout << "Press enter to update boards and continue to next player: ";
@@ -285,7 +285,7 @@ int main()
         }
 
         //output move to battleship.log
-        outputCurrentMove(outputFile, currentPlayer, rowChar, colNum, shipHit, shipSunk, computerWins);
+        outputCurrentMove(outputFile, currentPlayer, rowChar, colNum, shipHit, shipSunk);
 
         //update game board and clear game comments
         cout << "Press enter to update boards and continue to your turn: ";

@@ -51,7 +51,7 @@ bool destroyedShip(int remainingShipLength)
 }
 
 
-void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int shipHit, bool shipSunk, bool winner)
+void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int shipHit, bool shipSunk)
 {
     // int currentPlayer=1;
     // int row = 1;
