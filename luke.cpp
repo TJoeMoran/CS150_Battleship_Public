@@ -249,21 +249,22 @@ void displayComputerBoard(const char board[][NUM_COLUMNS])
         for (int j = 0; j<NUM_COLUMNS; j++)
         {
             //if element shows the placement of a computer's ship, display a dash in its place to hide the ships from the player - Joseph
-            // if(board[i][j] == 'C' || board[i][j] == 'B' || board[i][j] == 'R' || board[i][j] == 'S' || board[i][j] == 'D')
-            // {
-            //     cout << "\033[38;5;"<<27<<"m";  //display dashes as blue
-            //     cout << "- ";
-            // }
+            if(board[i][j] == 'C' || board[i][j] == 'B' || board[i][j] == 'R' || board[i][j] == 'S' || board[i][j] == 'D')
+            {
+                cout << "\033[38;5;"<<27<<"m";  //display dashes as blue
+                cout << "- ";
+            }
             //otherwise, element can be displayed as normal - Joseph
-            // else
-            // {
-            //     char displayChar = board[i][j];
-            //     chooseDisplayColor(displayChar);
-            //     cout<<displayChar<<" ";
-            // }
-            char displayChar = board[i][j];
-            chooseDisplayColor(displayChar);
-            cout<<displayChar<<" ";
+            else
+            {
+                char displayChar = board[i][j];
+                chooseDisplayColor(displayChar);
+                cout<<displayChar<<" ";
+            }
+            //test code to display computer's ship positions
+            // char displayChar = board[i][j];
+            // chooseDisplayColor(displayChar);
+            // cout<<displayChar<<" ";
         }
         cout << "\033[0m";
         cout<<endl;

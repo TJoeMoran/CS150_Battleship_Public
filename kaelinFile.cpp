@@ -51,49 +51,45 @@ bool destroyedShip(int remainingShipLength)
 }
 
 
-void outputCurrentMove(ofstream *outputFile)
+void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int shipHit, bool shipSunk, bool winner)
 {
-    int currentPlayer=1;
-    int row = 1;
-    int col = 1;
+    // int currentPlayer=1;
+    // int row = 1;
+    // int col = 1;
 
-    int numberOfHits = 10;
-    int numberOfMisses = 10;
-    int totalShots = numberOfHits+numberOfMisses;
+    int numberOfPlayerHits = 10;
+    int numberOfPlayerMisses = 10;
+    int totalPlayerShots = numberOfPlayerHits+numberOfPlayerMisses;
 
 
-    int numberOfHits2 =30;
-    int numberOfMisses2 = 50;
-    int totalShots2 = numberOfHits2+numberOfMisses2;
+    int numberOfComputerHits =30;
+    int numberOfComputerMisses = 50;
+    int totalComputerShots = numberOfComputerHits+numberOfComputerMisses;
 
-    int shipHit=-1;
-    bool shipSunk=true;
-    bool winner=true;
+    // int shipHit=-1;
+    // bool shipSunk=true;
+    // bool winner=true;
 
-    string ship = "sub";
+    //string ship = "sub";
 
     // ofstream outputFile;
     // outputFile.open("battleship.log");
-    *outputFile<<"Player"<<currentPlayer<<": "<<row<<","<<col;
-    if (shipHit==-1)
+    outputFile<<"Player"<<cPlayer<<": ("<<row<<", "<<col<< ") "<<flush;
+    if (shipHit != -1)
     {
-        *outputFile<<" hit";
+        outputFile<<" \"hit\"";
         if (shipSunk==true)
         {
-            *outputFile<<" Sunk "<<ship<<endl;
+            outputFile<<"  Sunk "<<SHIP_NAMES[shipHit];
         }
     }
     else
     {
-        *outputFile<<" miss\n";
+        outputFile<<" \"miss\"";
     }
-    
-    
-
-
-
-    // outputFile.close();
+    outputFile<<endl;
 }
+
 void outputStats(ofstream *outputFile)
 {
     int currentPlayer=1;
@@ -117,7 +113,7 @@ void outputStats(ofstream *outputFile)
         if(winner==true)//bool isWinner 
         {
             *outputFile<<fixed<<setprecision(0);
-            *outputFile<<"Player"<<currentPlayer<<" wins!\n";
+            //*outputFile<<"Player"<<currentPlayer<<" wins!\n";
 
             *outputFile<<"*** Player1 Stats ***\n";
             *outputFile<<"Number of Hits   :   "<<numberOfHits<<endl;

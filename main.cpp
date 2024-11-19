@@ -19,8 +19,10 @@ int main()
     //write game stats to file
     ofstream outputFile;
     outputFile.open("battleship.log");
-    outputCurrentMove(&outputFile);
-    outputStats(&outputFile); 
+    if(!outputFile)
+    {
+        cout << "Error opening file for game stats!\n";
+    }
 
     //define board arrays and local variables
     char enter='e';
@@ -151,6 +153,9 @@ int main()
             shipSunk = updateShipSize(playerShipSize, shipHit);
         }
 
+        //output move to battleship.log
+        outputCurrentMove(outputFile, startPlayer, rowChar, colNum, shipHit, shipSunk, computerWins);
+
         //update game board and clear game comments
         cout << "Press enter to update boards and continue to your turn: ";
         cin.ignore();
@@ -217,6 +222,9 @@ int main()
             break;
         }
 
+        //output move to battleship.log
+        outputCurrentMove(outputFile, currentPlayer, rowChar, colNum, shipHit, shipSunk, playerWins);
+
         //update game board and clear game comments
         cout << "Press enter to update boards and continue to next player: ";
         cin.ignore();
@@ -276,6 +284,9 @@ int main()
             break;
         }
 
+        //output move to battleship.log
+        outputCurrentMove(outputFile, currentPlayer, rowChar, colNum, shipHit, shipSunk, computerWins);
+
         //update game board and clear game comments
         cout << "Press enter to update boards and continue to your turn: ";
         cin.get();
@@ -285,6 +296,10 @@ int main()
         ///////////////////////////////////////////////////////////////////////////////////////////////
 
     }
+
+    //display game stats
+    outputStats(&outputFile);
+    outputFile.close();
 
     cout << "Great game! Come back to play Battleship again sometime!\n";
 
