@@ -1,3 +1,9 @@
+/**
+ * @file kaelinFile.cpp
+ * @author Kaelin Haler
+ * @brief Function Definition File
+ * @date 2024-10-26
+ */
 #include "battleship.h"
 
 
@@ -32,48 +38,20 @@ bool isWinner(char board[NUM_COLUMNS][NUM_ROWS])
         }
     }
     return true; // true if there are no active ship spaces
-
-    // experimenting with destroyed ship bool variables to make it more universal
-    // if(ship1=false && ship2=false && ship3=false && ship4=false && ship5=false)
-    // {
-    //     return true;
-    // }
-    // return false;
 }
 
-bool destroyedShip(int remainingShipLength)
-{
-    if (remainingShipLength==0)
-    {
-        return true;
-    }
-    return false;
-}
-
-
+/**
+ * @brief Writes each player's shots into the battleship.log file, noting if they miss, hit, and sink a ship
+ * 
+ * @param outputFile Battleship.log file written to
+ * @param cPlayer Current player
+ * @param row Row letters in the 2d array
+ * @param col Column number in the 2d array
+ * @param shipHit Checks if a ship was hit
+ * @param shipSunk Checks if the ship was sunk
+ */
 void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int shipHit, bool shipSunk)
 {
-    // int currentPlayer=1;
-    // int row = 1;
-    // int col = 1;
-
-    // int numberOfPlayerHits = 10;
-    // int numberOfPlayerMisses = 10;
-    // int totalPlayerShots = numberOfPlayerHits+numberOfPlayerMisses;
-
-
-    // int numberOfComputerHits =30;
-    // int numberOfComputerMisses = 50;
-    // int totalComputerShots = numberOfComputerHits+numberOfComputerMisses;
-
-    // int shipHit=-1;
-    // bool shipSunk=true;
-
-    // string ship = "sub";
-    //string ship = "sub";
-
-    // ofstream outputFile;
-    // outputFile.open("battleship.log");
     outputFile<<"Player"<<cPlayer<<": ("<<row<<", "<<col<< ") "<<flush;
     if (shipHit != -1)
     {
@@ -89,7 +67,13 @@ void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int
     }
     outputFile<<endl;
 }
-
+/**
+ * @brief Writes the ending information and stats to the battleship.log file
+ * 
+ * @param outputFile File being written to
+ * @param player Player board 2d array
+ * @param computerComputer board 2d array
+ */
 void outputStats(ofstream &outputFile, char player[NUM_ROWS][NUM_COLUMNS], char computer[NUM_ROWS][NUM_COLUMNS])
 {
     //hit and miss counter variables
@@ -126,6 +110,7 @@ void outputStats(ofstream &outputFile, char player[NUM_ROWS][NUM_COLUMNS], char 
         }
     }
 
+    //caluculates total shots for player and computer
     int totalPlayerShots = numberOfPlayerHits+numberOfPlayerMisses;
     int totalComputerShots = numberOfComputerHits+numberOfComputerMisses;
 

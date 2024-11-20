@@ -134,8 +134,13 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
                 slow(100);
             }
         }
-        //if (){ // checks if ship has no directions to go
-        //}
+
+        // //if (directionPossible==0)// checks if ship has no directions to go
+        // //{ 
+        //     cout<< "Please choose a different space, there are no available directions\n";
+        // //}
+
+
         cin>>directionChoice;
         directionChoice=toupper(directionChoice);            
         ///////////////////////////////////////////////////////////////

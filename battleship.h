@@ -1,11 +1,8 @@
 /**
- * @file thads_file.h
- * @author Thad Selby ()
- * @brief 
- * @version 0.1
+ * @file battleship.h
+ * @authors: Thad Selby, Luke Kellner, Joseph Moran, Kaelin Haler
+ * @brief Declaration for function prototypes
  * @date 2024-10-25
- * 
- * @copyright Copyright (c) 2024
  * 
  */
 
@@ -59,6 +56,5 @@ void SetCursor(int x, int y);
 bool isWinner(char board[NUM_COLUMNS][NUM_ROWS]);
 void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int shipHit, bool shipSunk);
 void outputStats(ofstream &outputFile, char player[NUM_ROWS][NUM_COLUMNS], char computer[NUM_ROWS][NUM_COLUMNS]);
-bool destroyedShip(int remainingShipLength);
 
 #endif
