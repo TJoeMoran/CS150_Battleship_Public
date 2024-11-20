@@ -25,33 +25,11 @@
 #include "battleship.h"
 
 
-// int main(){
-//     char placeType=' ';
-//     int startPlayer=-1,currentPlayer=-1;
-//     char board[NUM_rowS][NUM_columnS];  
-//     superSimpleGameBoard(board);
-//     srand(time(NULL)); 
-//     startPlayer = 1;     //1+rand()%2; 
-//     currentPlayer=startPlayer; 
-
-//     cout<<"Player #"<<currentPlayer<<endl;
-//     slow(50);
-//     //ship placement m/r 
-//     cout<< "Would you like to place manually or randomly? (M/R)\n";
-//     cin>>placeType;
-//     placeType=toupper(placeType);
-//     for (int j=0; j<5;j++)
-//     {
-//         shipPlacement(currentPlayer,board,placeType);
-//         //shipChoice =shipType(ship1, ship2, ship3, ship4, ship5, length, currentPlayer);
-//     }
-//     if(currentPlayer==1){     //will alternate the players
-//         currentPlayer=2;
-//     }else if(currentPlayer==2){
-//         currentPlayer=1;
-//     }          
-// }
-
+/**
+ * @brief manually places the ships
+ * 
+ * @param board 
+ */
 void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the game board array, and maybe its size (10*10) but could modulate
 {
     static int manualNum=0; // this can keep track of what ship we are on, allowing to place all of the ships without needing so many parameters and extra lines.
@@ -176,46 +154,11 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
     // write the code to randomely place the ships for everyone else to be able to use my stuff for now
 }
 
-void superSimpleGameBoard(char board[NUM_COLUMNS][NUM_ROWS])
-{
-    for (int i=0;i<NUM_COLUMNS;i++){
-        for (int j=0;j<NUM_ROWS;j++){
-            board[i][j]='-';
-        }
-    }
-        cout<<"    1 2 3 4 5 6 7 8 9 10\n";
-    for (int i=0;i<NUM_COLUMNS;i++)
-    {
-        cout<<left<<setw(2)<<i+1<<"| ";
-        for (int j=0;j<NUM_ROWS;j++)
-        {
-            cout<<board[i][j]<<' ';
-            slow(10);
-        }
-        cout <<'|'<<endl;
-    }   
-    slow(75); 
-    cout<<endl;
-    // cout<<"  -----------------------\n";
-}
-
-void updateBoardWithShips(char board[NUM_COLUMNS][NUM_ROWS])
-{
-            cout<<"    A B C D E F G H I J\n";
-    for (int i=0;i<NUM_COLUMNS;i++)
-    {
-        cout<<left<<setw(2)<<i+1<<"| ";
-        for (int j=0;j<NUM_ROWS;j++)
-        {
-            cout<<board[i][j]<<' ';
-            slow(15);
-        }
-        cout <<'|'<<endl;
-    }    
-    slow(75); 
-    cout<<endl;
-}
-
+/**
+ * @brief randomly places ships
+ * 
+ * @param board 
+ */
 void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
     static int manualNum=0;
     int column=0, row=0,shipLength=SHIP_SIZES[manualNum];    
