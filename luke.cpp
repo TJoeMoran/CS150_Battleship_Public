@@ -12,18 +12,7 @@
 #include <iostream>
 #include "battleship.h"
 void SetCursor(int x, int y);
-void clear(){cout<<"\033[2J";}
-// int main()
-// {
-//     char board[NUM_COLUMNS][NUM_ROWS];
-//     welcomeScreen();
-//     cin.get();
-//     initializeBoard(board);
-//     displayPlayerBoard(board);
-
-
-//     return 0;
-// }
+void clear(){cout<<"\033[2J";};
 
 /**
  * @brief Shows beginning animation and prints rules of the game and message that tells players
@@ -281,17 +270,3 @@ void SetCursor(int x, int y)
 {
     cout<< "\033["<<y<<";"<<x<<"H";
 }
-//What goes in main to work this
-// char enter='e';
-//     char board[NUM_COLUMNS][NUM_ROWS];
-//     welcomeScreen();
-//     while (enter !='\n')
-//     {
-//     cin.get(enter);
-//     }
-//     initializeBoard(board);
-//     displayBoard(board);
-
-    
-//     return 0;
-// For show ships set to false when player equals two, modify function to cout only - and spaces unless it is a hit marker
