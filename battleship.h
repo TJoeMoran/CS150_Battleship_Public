@@ -32,12 +32,8 @@ const char SHIP_SYMBOLS[] = {'C', 'B', 'R', 'S', 'D'};
 const int SHIP_SIZES[] = {5, 4, 3, 3, 2};
 
 //Thad's functions
-void shipChoice();
 void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]);
 void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]);
-void superSimpleGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
-void updateGameBoard(char board[NUM_COLUMNS][NUM_ROWS]);
-void slow(int speed);
 
 //Joseph's functions
 void refreshBoards(char playerArray[][NUM_COLUMNS], char computerArray[][NUM_COLUMNS]);

@@ -24,11 +24,10 @@
  */
 #include "battleship.h"
 
-
 /**
- * @brief manually places the ships
+ * @brief manually places the ships (must be called once for each ship)
  * 
- * @param board 
+ * @param board  player board array
  */
 void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the game board array, and maybe its size (10*10) but could modulate
 {
@@ -157,9 +156,9 @@ void manualShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]) //need to add the ga
 }
 
 /**
- * @brief randomly places ships
+ * @brief randomly places all ships
  * 
- * @param board 
+ * @param board  computer or player board array
  */
 void randomShipPlacement(char board[NUM_COLUMNS][NUM_ROWS]){
     int column=0, row=0;    // column and row for ship placement

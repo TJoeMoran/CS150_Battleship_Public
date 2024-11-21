@@ -143,7 +143,7 @@ void outputStats(ofstream &outputFile, char player[NUM_ROWS][NUM_COLUMNS], char 
     outputFile<<fixed<<setprecision(3);
     outputFile<<"Hit/Miss Ratio   :   "<<float(numberOfComputerHits)/totalComputerShots<<"%"<<endl;
 
-    //print stats
+    //print stats (player 1)
     cout<<fixed<<setprecision(0);
     cout<<"*** Player1 Stats ***\n";
     cout<<"Number of Hits   :   "<<numberOfPlayerHits<<endl;
@@ -151,7 +151,7 @@ void outputStats(ofstream &outputFile, char player[NUM_ROWS][NUM_COLUMNS], char 
     cout<<"Total Shots      :   "<<totalPlayerShots<<endl;
     cout<<fixed<<setprecision(3);
     cout<<"Hit/Miss Ratio   :   "<<float(numberOfPlayerHits)/totalPlayerShots<<"%"<<endl;
-
+    //(player 2)
     cout<<endl;
     cout<<fixed<<setprecision(0);
     cout<<"*** Player2 Stats ***\n";

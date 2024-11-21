@@ -175,7 +175,7 @@ void welcomeScreen()
 }
 
 /**
- * @brief Initializes the game board to all -
+ * @brief Initializes the game board to all dashes
  * 
  */
 void initializeBoard(char board[][NUM_COLUMNS])
@@ -189,23 +189,16 @@ void initializeBoard(char board[][NUM_COLUMNS])
     }
 }
 
-
-/* 
-    Added a separate function to display the computer's board,
-    since the computer board is displayed from a different cursor position - Joseph
-*/
-
-
 /**
  * @brief displays the player's board
  * 
- * @param board 
+ * @param board  player board array
  */
 void displayPlayerBoard(const char board[][NUM_COLUMNS])
 {
     SetCursor(1,1);
     cout << "     Player's Board\n";
-    cout<<"   1 2 3 4 5 6 7 8 9 10"<<endl; // changed the row and column names so we can use them with other functions -Thad
+    cout<<"   1 2 3 4 5 6 7 8 9 10"<<endl;
     for (int i = 0; i<NUM_ROWS; i++)
     {
         cout<<(static_cast<char>('A'+i))<<"| ";
@@ -221,9 +214,9 @@ void displayPlayerBoard(const char board[][NUM_COLUMNS])
 }
 
 /**
- * @brief displays the board just for my stuff
+ * @brief displays the computer's board (hides ship placement)
  * 
- * @param board 
+ * @param board   computer board array
  */
 void displayComputerBoard(const char board[][NUM_COLUMNS])
 {
@@ -263,8 +256,8 @@ void displayComputerBoard(const char board[][NUM_COLUMNS])
 /**
  * @brief Sets the cursor position
  * 
- * @param x 
- * @param y 
+ * @param x  x position
+ * @param y  y position
  */
 void SetCursor(int x, int y)
 {

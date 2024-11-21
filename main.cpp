@@ -5,7 +5,6 @@
  * @version 0.1
  * @date 2024-10-25
  */
-
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
@@ -292,9 +291,6 @@ int main()
         cin.get();
         system("clear");
         refreshBoards(playerBoard, computerBoard);
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////
-
     }
     cout<<endl;
 

@@ -68,6 +68,15 @@ bool checkShotIsAvailable(char boardArray[][NUM_COLUMNS], char row, int col)
     return false;
 }
 
+/**
+ * @brief This function updates the board with a hit or miss symbol for each shot.
+ *        If a ship is hit, the function returns the index of the ship.
+ * 
+ * @param boardArray  player or computer board
+ * @param row  row coordinate
+ * @param col  column coordinate
+ * @return int   ship index (-1 if false)
+ */
 int updateBoardIfHit(char boardArray[][NUM_COLUMNS], char row, int col)
 {
     int rowIndex = row - 'A';
@@ -85,6 +94,14 @@ int updateBoardIfHit(char boardArray[][NUM_COLUMNS], char row, int col)
     return -1;
 }
 
+/**
+ * @brief This function decrements the size of a ship if it is hit and returns true if it is sunk.
+ * 
+ * @param shipSizeArray  size of each ship
+ * @param num  index of ship
+ * @return true   if ship is sunk
+ * @return false   if ship has not yet sunk
+ */
 bool updateShipSize(int shipSizeArray[], int num)
 {
     shipSizeArray[num]--;
