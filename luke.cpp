@@ -26,7 +26,7 @@ void clear(){cout<<"\033[2J";}
 // }
 
 /**
- * @brief Prints rules of the game and message that tells players
+ * @brief Shows beginning animation and prints rules of the game and message that tells players
  *  to press enter to continue - Luke
  * 
  */
@@ -91,7 +91,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(75000); // changed from 250000 to 50000 for testing -Thad
+        usleep(50000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -107,7 +107,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(75000); // changed from 250000 to 50000 for testing -Thad
+        usleep(40000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -123,7 +123,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(75000); // changed from 250000 to 50000 for testing -Thad
+        usleep(40000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -139,7 +139,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(75000); // changed from 250000 to 50000 for testing -Thad
+        usleep(40000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -153,7 +153,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(75000); // changed from 250000 to 50000 for testing -Thad
+        usleep(40000); // changed from 250000 to 50000 for testing -Thad
     }
     for (int j=100; j>80; j--)
     {
@@ -165,7 +165,7 @@ void welcomeScreen()
         cout<<"\033[38;5;"<<21<<"m";
         cout<<"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"<<endl;
 
-        usleep(75000); // changed from 250000 to 50000 for testing -Thad
+        usleep(50000); // changed from 250000 to 50000 for testing -Thad
     }
 
     
