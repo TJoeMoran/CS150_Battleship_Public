@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <iomanip>
 #include <vector>
+#include <unistd.h>
 // the two below are to help slow down terminal output, trying to see something - Thad
 #include <thread>
 #include <chrono>
