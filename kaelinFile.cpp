@@ -6,6 +6,7 @@
  */
 #include "battleship.h"
 
+
 /**
  * @brief Returns whether a player has won the game, checking to see if there are any active ship spaces.
  *        If there are no active ship spaces, returns true, declaring a winner.
@@ -47,6 +48,7 @@ bool isWinner(char board[NUM_COLUMNS][NUM_ROWS])
     return true; // true if there are no active ship spaces
 }
 
+
 /**
  * @brief Writes each player's shots into the battleship.log file, noting if they miss, hit, and sink a ship
  * 
@@ -74,6 +76,8 @@ void outputCurrentMove(ofstream &outputFile, int cPlayer, char row, int col, int
     }
     outputFile<<endl;
 }
+
+
 /**
  * @brief Writes the ending information and stats to the battleship.log file
  * 
