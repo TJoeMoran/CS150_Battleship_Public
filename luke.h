@@ -1,7 +1,7 @@
 /**
  * @file battleship.h
- * @author your name (you@domain.com)
- * @brief 
+ * @author Luke
+ * @brief sets up my functions
  * @version 0.1
  * @date 2024-10-25
  * 
