@@ -6,7 +6,14 @@
  */
 #include "battleship.h"
 
-
+/**
+ * @brief Returns whether a player has won the game, checking to see if there are any active ship spaces.
+ *        If there are no active ship spaces, returns true, declaring a winner.
+ * 
+ * @param board each 2d array / player board
+ * @return true If the game has been won by a player
+ * @return false If the game has not yet been won by either player
+ */
 bool isWinner(char board[NUM_COLUMNS][NUM_ROWS])
 {
 //checks for an active ship space
@@ -114,7 +121,7 @@ void outputStats(ofstream &outputFile, char player[NUM_ROWS][NUM_COLUMNS], char 
     int totalPlayerShots = numberOfPlayerHits+numberOfPlayerMisses;
     int totalComputerShots = numberOfComputerHits+numberOfComputerMisses;
 
-    //write stats to file
+    //write stats to file (player 1)
     outputFile<<fixed<<setprecision(0);
     outputFile<<"*** Player1 Stats ***\n";
     outputFile<<"Number of Hits   :   "<<numberOfPlayerHits<<endl;
@@ -122,7 +129,7 @@ void outputStats(ofstream &outputFile, char player[NUM_ROWS][NUM_COLUMNS], char 
     outputFile<<"Total Shots      :   "<<totalPlayerShots<<endl;
     outputFile<<fixed<<setprecision(3);
     outputFile<<"Hit/Miss Ratio   :   "<<float(numberOfPlayerHits)/totalPlayerShots<<"%"<<endl;
-
+    //(player 2)
     outputFile<<endl;
     outputFile<<fixed<<setprecision(0);
     outputFile<<"*** Player2 Stats ***\n";
